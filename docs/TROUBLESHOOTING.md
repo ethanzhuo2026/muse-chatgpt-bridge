@@ -1,0 +1,31 @@
+# Troubleshooting · 常见问题
+
+[English overview](../README.md) · [中文首页](../README.zh-CN.md) · [Installation guide](../INSTALL_FOR_MUSE.md)
+
+## Start with the command name · 先确认是哪条命令
+
+The same exit code can mean different things. Keep the command name, status and version. Remove names, paths, account information, identifiers and prompt text before sharing a report.
+
+不同命令可能使用相同退出码。反馈时注明命令名称、状态和版本。删掉真实路径、人名、账号、事件标识和问题原文。
+
+| Symptom | What to do | 处理方法 |
+|---|---|---|
+| Preview reports conflicting locations or manual skills | Confirm the active paths in Muse. Keep the prior setup intact until you have a migration plan. | 确认 Muse 实际加载的技能和记忆位置。保留已有手工版，先做迁移计划。 |
+| Installer returns 4 | Review the executable source, exact version and missing features. The isolated npm proposal needs separate approval. | 检查 CLI 来源、精确版本和缺少的参数。独立安装建议需要另行确认。 |
+| Installer returns 6 or 7 | For 6, wait for the other installer. For 7, stop workers and preview rollback with the original paths. | 6 表示另一个安装器持锁。7 表示需要先暂停工作进程，使用原路径预览回滚。 |
+| Local checks pass but Muse ignores the rules | Check discovery and MEMORY injection in a fresh session. Do not append a second copy. | 在新会话核对技能发现和记忆注入情况，避免重复追加规则。 |
+| Login remains pending | Confirm that a private user-only display is available. Keep device codes out of model context and chat. | 核实是否有仅本人可见的临时展示通道。不要把设备码贴到对话里。 |
+| Metadata is missing or settings conflict | Stop workers. Restore the original private metadata and check the bound config, CLI, timezone and ledger paths. | 暂停工作进程，恢复原私有元数据，核对配置、CLI、时区和账本路径。 |
+| Advisor returns 5 | Check quota and any Credits pause. Continue natively where possible. An xhigh request alone cannot authorize spending. | 检查额度和 Credits 暂停状态。能自行完成的部分继续处理。要求 xhigh 不代表同意付费。 |
+| Scheduled advisor returns 6 | The analysis is deferred. Send urgent findings on time. A Muse recovery task must check readiness before retrying. | 分析已入队。时效通知照常发送，后续由 Muse 恢复任务确认就绪再补跑。 |
+| Event is pending or uncertain | Preserve its ID and reservation. Check the original outcome before resolving it. | 保留原事件 ID 和预算占位，先核实是否已经执行。 |
+| Actual model or effort is unknown | Report the requested values separately. A successful answer alone cannot verify runtime settings. | 分开列出请求值和实际值。回答成功无法证明实际模型和推理强度。 |
+| Full installed but nothing syncs | Sync starts disabled. Check setup, account tools and the supervised test page before considering automation. | 新装默认关闭同步。先检查配置、账号工具和受监督测试页，再考虑自动化。 |
+
+## Protect the ledger · 保护账本
+
+An installer preview uses `--dry-run`. A runtime `quota_manager.py doctor` can initialize a database. Never delete state to clear a warning. A Credits pause or unresolved event warrants review before dispatch. Preserve the original ledger even after uninstall.
+
+安装预览用 `--dry-run`。运行时的 `quota_manager.py doctor` 可能初始化数据库。不要靠删除状态来消除告警。Credits 暂停或事件结果不明时，先复核再派发。卸载后也要保留原账本。
+
+[Recovery procedures](../modules/scheduled-advisor/README.md) · [Configuration](CONFIGURATION.md) · [Security](SECURITY.md)

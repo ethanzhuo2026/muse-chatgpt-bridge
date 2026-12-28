@@ -1,0 +1,90 @@
+{
+  "codex": {
+    "cli_path": "~/workspace/codex-cli/node_modules/.bin/codex",
+    "cli_version": "0.180.0"
+  },
+  "language": "en",
+  "models": {
+    "L1": {
+      "effort": "medium",
+      "model": "gpt-6.3-astra"
+    },
+    "L2": {
+      "effort": "high",
+      "model": "gpt-6.3-astra"
+    },
+    "L3": {
+      "effort": "xhigh",
+      "model": "gpt-6.3-astra"
+    }
+  },
+  "quota": {
+    "deferrable_task_types": [
+      "research-report"
+    ],
+    "notify_wait_hours": 24,
+    "resume_buffer_minutes": 3,
+    "thresholds": {
+      "full": 30,
+      "minimal": 5,
+      "reduced": 15
+    }
+  },
+  "scheduled": {
+    "daily_cap_excluding_priority": 2,
+    "default_class_for_new_jobs": "B1",
+    "jobs": {
+      "example-news-digest": {
+        "class": "B1"
+      },
+      "example-price-watch": {
+        "class": "B2",
+        "pool": "standard",
+        "deferrable": false
+      },
+      "example-research-report": {
+        "class": "B2",
+        "default_level": "L1",
+        "deferrable": true,
+        "levels": {
+          "major_event": "L2"
+        },
+        "pool": "priority",
+        "task_type": "research-report"
+      },
+      "example-version-check": {
+        "class": "B0"
+      }
+    },
+    "monthly_token_soft_warn": 150000,
+    "monthly_total_cap": 15,
+    "pools": {
+      "b1": {
+        "monthly_cap": 7
+      },
+      "priority": {
+        "monthly_cap": 3
+      },
+      "standard": {
+        "monthly_cap": 5
+      }
+    },
+    "xhigh_allowlist": []
+  },
+  "shared_memory": {
+    "enabled": false,
+    "pages": {},
+    "sensitive_topics_auto_record": false,
+    "space_id": "",
+    "sync_times": [
+      "00:00",
+      "06:00",
+      "12:00",
+      "18:00"
+    ],
+    "sensitive_topics": [],
+    "approve_for_me_consent": false
+  },
+  "timezone": "UTC",
+  "version": "0.1.0-beta.7"
+}
