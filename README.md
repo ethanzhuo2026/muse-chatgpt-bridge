@@ -1,31 +1,36 @@
 # muse-chatgpt-bridge
 
+![Public beta](https://img.shields.io/badge/public_beta-0.1.0--beta.7-7157C7) ![Python](https://img.shields.io/badge/Python-3.9%2B-276749) [![MIT](https://img.shields.io/badge/license-MIT-2877A8)](LICENSE)
+
 **English** · [简体中文](README.zh-CN.md) · [Install with Muse](INSTALL_FOR_MUSE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 Let Muse ask a second model for help when a decision gets complicated. Muse gathers the evidence, consults ChatGPT through the official Codex CLI, checks the answer and stays responsible for any action you authorize.
 
 **v0.1.0-beta.7 · Offline tests passed.** Live Muse integration, first-time sign-in and account compatibility still need verification. This independent project is unaffiliated with OpenAI or Meta.
 
-## When would Muse call?
+**Try the public beta.** Open **Releases → v0.1.0-beta.7 → Source code (zip)**. [Attach the ZIP to Muse for a preview](docs/PREVIEW.md). You can stop before installation, sign-in or any Codex call. A blocked preview is useful feedback too.
 
-| Your request | Expected behavior |
+## One decision, three outcomes
+
+| Situation | What you should see |
 |---|---|
-| “Translate this paragraph.” | Muse handles it locally in the conversation. No Codex call. |
-| “Compare these three itineraries. Account for cancellation terms, a tight connection and the cost of missing the last train.” | Muse collects the missing details, asks for a comparison and checks the trade-offs. |
-| “Help me redesign this data pipeline after two failed attempts.” | Muse sends the relevant constraints and failure evidence for deeper analysis. |
-| “Handle this yourself. Don’t ask GPT.” | Muse skips delegation for that task. |
+| “Which train leaves earlier?” | Muse compares the two times directly. |
+| “Is saving $30 worth a nonrefundable ticket and a tight connection?” | Muse can ask GPT to compare the risks, then check the details with you. |
+| A monitor finds the same offer a second time | The scheduled advisor can reject the duplicate event before another call. |
+
+[How requests flow](docs/ARCHITECTURE.md) · [Report an installation issue](docs/PREVIEW.md) · [Changes](CHANGELOG.md)
 
 Muse judges complexity from the installed instructions. The Python code checks quota and enforces limits when a call reaches it. A script cannot ensure that Muse recognized every complex question.
 
-## Start with a preview
+## Preview from a repository link
 
-Send Muse the message below with the repository link. For chat only, replace **Standard** with **Lite**.
+Send the message below with the link to the v0.1.0-beta.7 release tag. For chat only, replace **Standard** with **Lite**.
 
 > You may fetch the source from this link into a temporary directory. Follow INSTALL_FOR_MUSE.md, verify the revision and run only the local Standard preview. Report the version, budget timezone, proposed changes and any conflicts. Stop before installation, login, model calls, task changes or Space access.
 
 For an offline preview, attach a reviewed copy and replace the first sentence with “Use only the attached source, without network access.”
 
-A private repository needs an authorized connection. Never paste a token into chat. Muse may need separate approval to run the preview. Check the paths and timezone before approving installation. Keep the reviewed copy for upgrades and removal.
+Public downloads require no GitHub token. Keep credentials out of chat. Muse may need separate approval to run the preview. Check the paths and timezone before approving installation. Keep the reviewed copy for upgrades and removal.
 
 | Preset | Includes | What still needs setup |
 |---|---|---|
@@ -67,3 +72,5 @@ python3 -B -m unittest discover -s tests -v
 The beta.7 source archive includes 88 bundled tests using temporary workspaces and simulated services. No live account is needed for these tests.
 
 [Presets and migration](docs/INSTALL-PRESETS.md) · [Settings](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Example jobs](examples/example-jobs.md) · [MIT license](LICENSE)
+
+[Contributing](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [First preview](docs/PREVIEW.md)

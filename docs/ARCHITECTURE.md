@@ -1,5 +1,25 @@
 # Architecture for v0.1.0-beta.7
 
+## From a request to a decision
+
+```mermaid
+flowchart TD
+  M["Muse reviews the task"] -->|Simple or opted out| N["Answer in Muse"]
+  M -->|Complex request| A["Prepare the minimum context"]
+  M -->|New scheduled event| B{"Eligible, unique and within budget?"}
+  B -->|Yes| A
+  B -->|No| S["Skip the extra analysis"]
+  A --> Q{"Quota and consent checks pass?"}
+  Q -->|No| D["Hold, defer or continue locally"]
+  Q -->|Yes| C["Codex CLI returns advice"]
+  C --> V["Reconcile usage and verify evidence"]
+  V --> R["Muse responds within your permissions"]
+```
+
+The scheduled route reserves capacity before checking account quota.
+A user may authorize a single eligible foreground Credits exception.
+The optional shared-memory protocol has its own setup and consent checks.
+
 ## Installation boundary
 
 `install.py` computes a file plan for the confirmed custom skills directory

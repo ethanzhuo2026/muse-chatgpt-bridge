@@ -1,31 +1,36 @@
 # muse-chatgpt-bridge
 
+![Public beta](https://img.shields.io/badge/public_beta-0.1.0--beta.7-7157C7) ![Python](https://img.shields.io/badge/Python-3.9%2B-276749) [![MIT](https://img.shields.io/badge/license-MIT-2877A8)](LICENSE)
+
 [English](README.md) · **简体中文** · [给 Muse 的安装指南](INSTALL_FOR_MUSE.md) · [常见问题](docs/TROUBLESHOOTING.md)
 
 让 Muse 在复杂决策中主动向 GPT 征求第二意见。Muse 收集信息，通过官方 Codex CLI 提交必要背景，再核对回答。执行操作仍由 Muse 负责，权限由你决定。
 
 **v0.1.0-beta.7 已通过离线测试。** 真实 Muse 接入、首次登录和账户兼容性仍待验证。本项目独立开发，与 OpenAI 和 Meta 无隶属关系。
 
-## 什么情况下会问 GPT？
+**体验 Public Beta**　打开 **Releases → v0.1.0-beta.7 → Source code (zip)**，按[预览指引](docs/PREVIEW.md)把 ZIP 附给 Muse。第一轮只看安装计划，无需安装、登录或调用 Codex。预览被拦截也欢迎反馈。
 
-| 你对 Muse 说的话 | 预期行为 |
+## 同一个出行场景，三种处理方式
+
+| 场景 | 预期行为 |
 |---|---|
-| “把这段话翻译成英文。” | Muse 直接完成，不调用 Codex。 |
-| “比较这三套行程，考虑退改条件、转机时间和错过末班车的代价。” | Muse 补齐必要信息，交给 GPT 分析取舍，再核对结论。 |
-| “这条数据处理流程试了两种方案都失败了，帮我重新设计。” | Muse 带上约束和实际失败原因，请 GPT 深入分析。 |
-| “这次你自己处理，不要问 GPT。” | 本次任务不委托。 |
+| “这两班车哪班更早？” | Muse 直接比较发车时间。 |
+| “省 30 美元，但不能退票且换乘很紧，值不值？” | Muse 可请 GPT 比较风险，再核对票务细节。 |
+| 监控又发现上次那条优惠 | 后台顾问可在调用前拦截重复事件。 |
+
+[调用流程图](docs/ARCHITECTURE.md) · [安装反馈](docs/PREVIEW.md) · [版本记录](CHANGELOG.md)
 
 是否需要外援由 Muse 根据安装的规则判断。请求进入 Python 程序后，程序负责核对额度、权限和预算。程序无法保证 Muse 每次都能识别出复杂问题。
 
-## 先看安装预览
+## 也可以用仓库链接预览
 
-把仓库链接和下面这段话一起发给 Muse。只需日常聊天时，把 **Standard** 换成 **Lite**。
+把 v0.1.0-beta.7 标签链接和下面这段话一起发给 Muse。只需日常聊天时，把 **Standard** 换成 **Lite**。
 
 > 允许你从这个链接把源码下载到临时目录。请按 INSTALL_FOR_MUSE.md 核对版本，只运行 Standard 本地安装预览。用中文说明版本、预算时区、计划改动和已有配置冲突。预览后停下，不安装、不登录、不调用模型、不改任务、不访问 Space。
 
 如果希望全程离线，请附上审阅过的源码包，把第一句换成“只使用附件中的源码，不联网”。
 
-读取私有仓库需要已有的访问授权。不要把令牌发到聊天里。运行预览时，Muse 可能另行请求执行许可。批准安装前先核对路径和预算时区。请保留审阅过的源码，升级或卸载时还会用到。
+公开下载无需 GitHub 令牌。不要把凭据发到聊天里。运行预览时，Muse 可能另行请求执行许可。批准安装前先核对路径和预算时区。请保留审阅过的源码，升级或卸载时还会用到。
 
 | 预设 | 包含功能 | 后续操作 |
 |---|---|---|
@@ -67,3 +72,5 @@ python3 -B -m unittest discover -s tests -v
 beta.7 源码包包含 88 项测试，使用临时工作区和模拟服务，无需登录真实账号。
 
 [预设与迁移](docs/INSTALL-PRESETS.md) · [配置](docs/CONFIGURATION.md) · [架构](docs/ARCHITECTURE.md) · [安全说明](docs/SECURITY.md) · [任务示例](examples/example-jobs.md) · [MIT 许可证](LICENSE)
+
+[贡献指南](CONTRIBUTING.md) · [社区规范](CODE_OF_CONDUCT.md) · [首次体验](docs/PREVIEW.md)

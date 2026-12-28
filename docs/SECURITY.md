@@ -1,5 +1,19 @@
 # Security and privacy
 
+## Report a concern privately
+
+For possible credential exposure, unexpected spending, unintended writes or
+another security issue, pause the affected workflow. Use **Security → Report
+a vulnerability** on GitHub when available. Include the affected release,
+impact and a minimal fictional reproduction. If private reporting is
+unavailable, open a public issue asking only for a private contact method.
+Keep details private. Never post account identifiers, raw logs, access
+codes, personal files or live reproduction material.
+
+如发现凭据泄露、意外扣费或越权写入，请先暂停相关流程。优先使用 GitHub
+的 **Security → Report a vulnerability** 私下报告。如无此入口，请在
+Issue 中仅询问私下联系渠道，不要公开细节、日志、凭据或个人数据。
+
 ## Quota and Credits
 
 The bridge checks subscription usage through the configured CLI's App Server.
