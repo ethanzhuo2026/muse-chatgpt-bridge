@@ -1,0 +1,47 @@
+# Local configuration (may contain machine-specific paths)
+config.local.json
+*.local.json
+
+# Runtime state: audit logs, deferred queue, locks, advisor workdir
+muse-chatgpt-bridge-state/
+state/
+*.jsonl
+!examples/example-calls.jsonl
+*.sqlite3
+*.sqlite3-*
+shared-memory-cache/
+*.lock
+
+# Credentials / auth material — never commit
+.env
+.env.*
+auth.json
+*.pem
+*.key
+credentials*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Private installer journal, backups and machine-specific manifest
+.muse-chatgpt-bridge/
+
+# Files from manual Muse installs and local CLI setups
+MEMORY.md
+backup/
+backups/
+backup-*/
+*.bak
+*.log
+.codex/
+.npmrc
+node_modules/
