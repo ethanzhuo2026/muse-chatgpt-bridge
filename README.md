@@ -19,11 +19,13 @@ Muse judges complexity from the installed instructions. The Python code checks q
 
 ## Start with a preview
 
-Give Muse a reviewed copy of this project or its repository link and send this message.
+Send Muse the message below with the repository link. For chat only, replace **Standard** with **Lite**.
 
-> Read INSTALL_FOR_MUSE.md. Identify my active skill directory and the MEMORY.md used by new sessions. Preview Standard offline and summarize what would change. Stop before installing, signing in, sending prompts, changing tasks or accessing Space. Tell me if another installation already exists.
+> You may fetch the source from this link into a temporary directory. Follow INSTALL_FOR_MUSE.md, verify the revision and run only the local Standard preview. Report the version, budget timezone, proposed changes and any conflicts. Stop before installation, login, model calls, task changes or Space access.
 
-Use **Lite** in the message for chat only. Check the proposed paths, settings and CLI before approving changes. Keep the reviewed project copy for upgrades and removal.
+For an offline preview, attach a reviewed copy and replace the first sentence with “Use only the attached source, without network access.”
+
+A private repository needs an authorized connection. Never paste a token into chat. Muse may need separate approval to run the preview. Check the paths and timezone before approving installation. Keep the reviewed copy for upgrades and removal.
 
 | Preset | Includes | What still needs setup |
 |---|---|---|

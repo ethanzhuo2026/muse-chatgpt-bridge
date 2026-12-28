@@ -7,15 +7,80 @@ Use their locale if the conversation gives no indication. Keep file names,
 options and JSON keys literal. Ask only for choices or authorizations you
 cannot infer safely.
 
-## 1. Establish what you can do
+## 1. Get and verify the source
 
-Use a reviewed local copy of the requested release. Check the repository,
-revision and [security notes](docs/SECURITY.md) before executing code. A
-repository link alone does not authorize downloads, external access or writes.
-In an offline session use an existing checkout or supplied archive. If you
-cannot access the files, local commands, or the user's actual Muse workspace,
-say what is missing. Do not install into a disposable shell and claim that
-Muse can find the skills.
+**Respect the requested scope.** A bare link identifies a project. Check
+whether the user authorized retrieval, a local preview, or both. Reuse
+permission already given for that scope. For an offline request, use the
+supplied archive or reviewed local copy only. A preview request ends at
+step 2. If this is a text-only walkthrough, describe the steps without
+calling tools or claiming results.
+
+### Choose one revision
+
+Confirm the intended repository owner and project name. If a login
+label differs after a rename, avoid inferring account ownership from
+the two names alone. Use the repository identity and, when available,
+stable account IDs to resolve ambiguity. If the destination is unclear,
+stop before fetching source files.
+
+For a link, resolve the requested release, tag or branch to one full
+commit ID. With a repository root link, resolve its default branch.
+If the user supplied a commit, use that exact ID. Read all files at the
+same revision even if a branch moves. Keep the source outside the live
+skills, memory and ledger paths in a fresh private directory.
+
+| Available source | How to get it |
+|---|---|
+| Git access | Clone the confirmed HTTPS repository into a new directory and check out the selected commit in detached mode. Confirm `git rev-parse HEAD` equals the chosen ID and the working tree is clean. |
+| Private repository with no shell credentials | Use an existing GitHub connection with read access to that repository. Follow the file checks below. Never request tokens in chat or put them in a URL. |
+| Supplied archive | Check the SHA-256 for that exact archive if the publisher supplied one. Extract only regular project files and directories into an empty private folder. Report any missing provenance. |
+
+If access fails, request an authorized copy or leave retrieval pending.
+Do not change repository visibility, broaden access or silently use a
+different revision.
+
+### Rebuilding a checkout with a connector
+
+1. List the complete file tree at the selected commit. Include dotfiles
+   such as `.gitignore`. Finish pagination and resolve any truncation.
+   Reject absolute paths, parent traversal, duplicate paths, links and
+   submodules in this project. Never import a `.git` directory.
+2. Fetch each file at the same commit. Some connectors return a short
+   success receipt alongside the file body. One Muse session exposed the
+   body as `resource.text` and the receipt as `content[0].text`. Use the
+   connector's documented body field and encoding. Preserve bytes, line
+   endings and file modes.
+3. Compare all paths, modes and Git blob IDs with the pinned tree, or
+   compare the reconstructed Git tree ID with the commit's root tree ID.
+   A file count alone can miss a placeholder saved as source. Stop on
+   any mismatch, missing body or unverifiable reconstruction.
+
+A Git commit ID, its root tree ID and an archive checksum identify
+different objects. Compare like with like. For all routes inspect
+`README.md`, `install.py`, `installer_fs.py`, the imported modules and
+[security notes](docs/SECURITY.md) before execution. Keep the reviewed
+copy for subsequent operations. If it changes, verify it and preview again.
+
+### When execution needs approval
+
+The preview runs Python from the reviewed source. An execution approval may be required
+even after read access succeeds. If the host requests approval, pause and
+describe the verified revision, the exact operation, its target and the
+expected effects. For example, “May I run one local Standard preview?
+It reads the local bridge configuration and MEMORY file to plan changes.
+It leaves settings untouched and will not sign in or contact a model.”
+
+Proceed only through the host's normal approval flow. A refusal or an
+unresolved block ends the attempt. Never retry through a different shell,
+agent or execution route to get around it. Report the preview as pending
+or blocked. Keep existing installations intact.
+
+### Confirm the Muse workspace
+
+If you cannot access the files, run local commands or identify the actual
+Muse workspace, say which capability is missing. Label any temporary
+HOME test as a simulation. It cannot prove skill discovery in Muse.
 
 Identify the active user's **custom skill search directory** and **injected
 MEMORY.md** separately, using Muse's own settings, local file metadata and
@@ -64,18 +129,37 @@ defaults to the parent of `S`. If using a separate `--target` for that
 root, repeat it too. Only use `--target W` alone for a confirmed legacy
 layout with `W/skills/` and `W/MEMORY.md`.
 
-Pass individual arguments through the command tool. With a shell, quote every path as shown. Never interpolate task
-text, model answers, login codes or untrusted command output into commands.
+### Choose the budget timezone
+
+Check for a saved configuration first. Removing the skills can leave
+the budget timezone and ledger in place.
+
+| Situation | What to pass |
+|---|---|
+| First installation, no saved config | Set `ZONE` to the user's stated IANA budget timezone or confirmed session zone. Ask once if unclear. Pass `--timezone` in both preview and apply. The VM clock may differ. |
+| Reinstall after uninstall, config retained | Confirm the desired preset and reuse the original config and ledger. Omit `--timezone` to preserve the saved zone even if the session zone changed. |
+| Routine managed upgrade | Use `--upgrade --dry-run` as in step 8. Preserve the existing preset and timezone by omitting those overrides. |
+| Conflicting `BRIDGE_TIMEZONE` | Stop and explain the conflict. Do not silently move the budget boundary. |
+
+Only change a saved zone at the user's request. Check the resulting
+`configuration.timezone` before applying. The examples below assume a
+first installation with no saved config.
+
+### Preview a new Standard installation
+
+Pass individual arguments through the command tool. With a shell, quote
+every path as shown. Never interpolate task text, model answers, login
+codes or untrusted command output into commands.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --dry-run --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --dry-run --json
 ```
 
 Use the returned JSON, including the exit code. Omit `--json` for human
 output. The tools are non-interactive. Dry-run reads local files and checks
-permissions. It does not create a directory, take a lock, run an executable,
-start SQLite or modify MEMORY. Never substitute the quota-manager doctor
-for a preview. It can create state.
+permissions. The installer does not create directories, take locks, start
+child processes, initialize SQLite or modify MEMORY. Never substitute
+the quota-manager doctor for a preview. It can create state.
 
 - Compare `environment.skills`, `environment.memory`, `target` and all
   planned changes with the confirmed locations. Stop on any mismatch.
@@ -106,6 +190,13 @@ does not establish ownership. Align conflicting `BRIDGE_TIMEZONE`,
 `BRIDGE_STATE_DIR`, `BRIDGE_CONFIG` and `BRIDGE_CODEX_CLI` settings across
 workers before proceeding. See [configuration](docs/CONFIGURATION.md).
 
+For a successful preview, check that `exit_code` is 0 and `status` is
+`preview`. Confirm the effective `configuration.timezone`. Give the user
+the source revision, proposed
+modules, change count, budget timezone, CLI status and any blockers.
+Do not claim that login, quota, live inference or task changes were tested.
+If the request was preview only, stop here after reporting the plan.
+
 ## 3. Check the CLI and obtain authorization
 
 Get authorization for the specific local changes and for running trusted
@@ -118,7 +209,10 @@ consent. If an authorization is declined, skip that step and report the limit.
 python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --doctor --json
 ```
 
-Repeat the config and CLI path options when applicable. Before installation,
+Repeat the config and CLI path options when applicable. The installer
+`--doctor` does not accept `--timezone`, `--language`, `--model` or preset
+selection. Check the proposed timezone in the preview and the saved
+timezone in the post-install doctor report. Before installation,
 doctor evaluates default Standard or the existing selection. Use the actual
 preset preview for a file plan. Doctor and apply probe local Node/npm
 versions if present, then the exact Codex version and help for
@@ -189,11 +283,12 @@ mode skip this step and report authentication as unverified.
 ## 4. Apply and verify local files
 
 Pause workers, avoid concurrent edits and keep a private backup. Use the
-approved selection and overrides. Run the following only for an approved
-Standard installation.
+reviewed source and the exact selection and overrides from the approved
+preview. If the plan has changed, preview again. The following example
+is for a **new** Standard installation with an approved timezone.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --apply --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --apply --json
 python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --doctor --json
 ```
 
@@ -201,17 +296,19 @@ The installer locks the bound locations, recalculates changes and verifies
 the CLI before writing the payload. It checks managed file hashes and
 preserves user text around one marked MEMORY block. An identical re-run
 reports `unchanged`. Confirm the installed version, modules, CLI status
-and a doctor result of `local_checks_passed`. A preview, a successful
-probe with `changes_needed`, or a zero exit code alone does not confirm
-installation. Check skill search or a subsequent Muse session for each
+and a doctor result of `local_checks_passed`. Compare the saved
+`configuration.timezone` with the approved preview before enabling
+jobs. A preview, a successful probe with `changes_needed`, or a zero exit
+code alone does not confirm installation. Check skill search or a subsequent Muse session for each
 selected skill and confirm the managed rules are injected once. No explicit
 reload command has been verified. Leave discovery pending if you cannot
 observe it. Local reference files are under `.muse-chatgpt-bridge/reference/`
 in the metadata root. Workers can run without the source checkout. Use the
 reviewed release for installer commands.
 
-For custom selection substitute one of the following in both commands for
-preview and apply, leaving the operation flag in place.
+For custom selection replace `--preset standard` in both the preview and
+apply commands with one option below. Preserve existing settings when
+adding or removing modules. Never pass the selection to `--doctor`.
 
 | Option | Result |
 |---|---|

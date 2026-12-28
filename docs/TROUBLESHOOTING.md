@@ -10,6 +10,10 @@ The same exit code can mean different things. Keep the command name, status and 
 
 | Symptom | What to do | 处理方法 |
 |---|---|---|
+| Private clone cannot authenticate | Use an authorized GitHub connector for the pinned revision or request a reviewed archive. Never paste tokens into chat. | 使用有权限的 GitHub 连接器读取固定提交，或提供审阅过的源码包。不要在聊天中粘贴令牌。 |
+| Files contain a download receipt | Verify the actual body field, encoding and blob IDs. Stop on any mismatch. | 检查正文所在字段、编码和文件的 Git 对象 ID。内容不一致就停止。 |
+| Host blocks preview | Follow the host approval flow for this one operation. If still blocked, report the preview as pending. | 仅为本次预览走平台审批。仍被拦截时停止，标记为待验证。 |
+| Budget timezone differs from local time | Check the saved setting and `BRIDGE_TIMEZONE`. For a new install, pass the chosen zone to preview and apply. Omit it from doctor. | 核对已有时区和 `BRIDGE_TIMEZONE`。新装时预览和安装使用同一时区，诊断时省略时区参数。 |
 | Preview reports conflicting locations or manual skills | Confirm the active paths in Muse. Keep the prior setup intact until you have a migration plan. | 确认 Muse 实际加载的技能和记忆位置。保留已有手工版，先做迁移计划。 |
 | Installer returns 4 | Review the executable source, exact version and missing features. The isolated npm proposal needs separate approval. | 检查 CLI 来源、精确版本和缺少的参数。独立安装建议需要另行确认。 |
 | Installer returns 6 or 7 | For 6, wait for the other installer. For 7, stop workers and preview rollback with the original paths. | 6 表示另一个安装器持锁。7 表示需要先暂停工作进程，使用原路径预览回滚。 |

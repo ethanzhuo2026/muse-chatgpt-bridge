@@ -40,11 +40,24 @@ approval sequence, CLI verification, user login, cron, acceptance and removal.
 First confirm the actual skills directory `S` and injected MEMORY file `M`
 in Muse. A verified layout uses `~/workspace/custom-skills` and
 `~/MEMORY.md`. Run from a reviewed checkout with a trusted local CLI.
-Check the preview before applying.
+The example below is for a new Standard installation with no saved
+configuration. Set `ZONE` to the user's IANA budget timezone. Run the
+preview first and check `configuration.timezone`.
+
+Reinstalling with a retained config? Confirm the preset, use the original
+config and ledger and omit `--timezone` in both commands to preserve the
+saved value. For a managed upgrade, use the upgrade section below.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --dry-run --json
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --apply --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --dry-run --json
+```
+
+Stop here for a preview request. Only after the user approves this plan
+and local CLI checks, use the same source and settings to install and
+verify the saved timezone.
+
+```sh
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --apply --json
 python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --doctor --json
 ```
 

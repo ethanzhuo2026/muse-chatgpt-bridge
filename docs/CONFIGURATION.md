@@ -21,8 +21,13 @@ are rejected. The installer's doctor uses the same policy. Keep the same
 home and settings across workers. A different `BRIDGE_HOME` cannot redirect
 a managed worker's ledger.
 
-Fresh installs infer language from the process locale and timezone from
-`BRIDGE_TIMEZONE`, `TZ` or the system zone, falling back to English and UTC.
+Without explicit settings, fresh installs infer language from the process
+locale and timezone from `BRIDGE_TIMEZONE`, `TZ` or the system zone, falling
+back to English and UTC. For a new configuration, Muse should pass the
+user's intended IANA budget timezone to both preview and apply. On
+reinstall or upgrade, omit `--timezone` to preserve existing settings.
+Compare `configuration.timezone` in the preview and post-install doctor.
+The doctor command reads the configuration and rejects `--timezone`.
 Use `--language`, `--timezone`, `--model` (all three tiers), `--cli` and
 `--cli-version` to select preferences explicitly. The installer preserves
 existing settings and migrates compatible beta.2 through beta.6 versions to
