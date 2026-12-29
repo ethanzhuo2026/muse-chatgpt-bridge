@@ -2,7 +2,7 @@
 
 For new guided installs, Muse explicitly requests all four modules with
 `--preset full`. The choices below are for custom setups and maintainers.
-The beta.7 command without a preset defaults to Standard for a fresh installation.
+In beta.8 fresh installs default to Full. Existing installations retain their selected modules.
 Use the installer to maintain the MEMORY block. Muse handles cron separately.
 
 ## Presets
@@ -74,12 +74,12 @@ instructions with sync disabled by default. Use a private local workspace.
 
 Stop workers and keep the same private state directory. Preview with
 `--upgrade --dry-run`. Apply with `--upgrade` only after checking the config,
-CLI version and state path. Supported beta.2 through beta.6 config versions
-migrate to `0.1.0-beta.7` without rewriting the ledger or audit. Installations made with beta.5 or beta.6 keep
+CLI version and state path. Supported beta.2 through beta.7 config versions
+migrate to `0.1.0-beta.8` without rewriting the ledger or audit. Installations made with beta.5 through beta.7 keep
 their original path bindings. Use the exact same paths when upgrading.
 If the beta.6 installer reports a layout mismatch or damaged manifest for
 a beta.5 installation, keep all existing files. Check the installation
-with the original beta.5 doctor, then preview a direct upgrade to beta.7.
+with the original beta.5 doctor, then preview a direct upgrade to beta.8.
 If the checks still fail, stop and review the original manifest and paths.
 
 With earlier manual installs, identify and back up all prior files, check for local edits

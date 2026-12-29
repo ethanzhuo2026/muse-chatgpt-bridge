@@ -34,7 +34,7 @@ from installer_fs import (CONFIG, MANIFEST, MEMORY, META, Changes, Layout, check
 # Only pre-beta.5 manifests lack explicit layout bindings and private references.
 # New releases must keep the format of the manifest that wrote the files.
 LEGACY_MANIFEST_VERSIONS = ("0.1.0-beta.2", "0.1.0-beta.3", "0.1.0-beta.4")
-SUPPORTED = LEGACY_MANIFEST_VERSIONS + ("0.1.0-beta.5", "0.1.0-beta.6", VERSION)
+SUPPORTED = LEGACY_MANIFEST_VERSIONS + ("0.1.0-beta.5", "0.1.0-beta.6", "0.1.0-beta.7", VERSION)
 QUOTA, ADVISOR, SCHEDULED, SHARED = "quota-manager", "codex-advisor", "scheduled-advisor", "shared-memory"
 LITE = {QUOTA, ADVISOR}
 STANDARD = LITE | {SCHEDULED}
@@ -95,7 +95,7 @@ def selection(a, old):
     elif a.preset:
         selected = PRESETS[a.preset].copy()
     else:
-        selected = set(old["modules"]) if old else (set() if a.add else STANDARD.copy())
+        selected = set(old["modules"]) if old else (set() if a.add else PRESETS["full"].copy())
     removed = names(a.remove or [])
     added = names(a.add or [])
     require(not added & removed, "cannot add and remove the same module")
@@ -117,7 +117,7 @@ PUBLIC_FILES = ("INSTALL_FOR_MUSE.md", "docs/CONFIGURATION.md", "docs/SECURITY.m
                 "templates/memory-rules/full.md")
 
 
-def payload(modules, legacy=False):
+def payload(modules, legacy=False, previous=False):
     files = {}
     if not modules:
         return files
@@ -129,6 +129,9 @@ def payload(modules, legacy=False):
     for module in sorted(modules):
         names = ["SKILL.md"]
         if module == SHARED:
+            if not previous:
+                names += ["memory.py", "GUIDE.md", "CHATGPT.md",
+                          "space-templates/09-life.md", "space-templates/10-travel.md"]
             names += ["space-templates/" + page + ".md" for page in (
                 "01-memory-index", "02-memory-protocol", "03-personal-profile",
                 "04-communication-preferences", "05-projects-and-decisions",
@@ -437,7 +440,7 @@ def manifest(tx):
           and old.get("version") in SUPPORTED and old.get("preset") in (*PRESETS, "custom")
           and isinstance(old.get("modules"), list) and old["modules"]
           and set(old["modules"]) <= PRESETS["full"] and isinstance(old.get("files"), dict)
-          and set(old["files"]) == set(payload(old["modules"], legacy))
+          and set(old["files"]) == set(payload(old["modules"], legacy, old["version"] != VERSION))
           and old.get("separator") in ("", "\n", "\r\n") and type(old.get("memory_created")) is bool
           and all(isinstance(old.get(k), str) for k in ("block", "prefix", "config", "state_dir"))
           and isinstance(old.get("dirs"), list) and set(old["dirs"]) <= tx.directories, error)
@@ -501,6 +504,12 @@ def plan(a, tx, report):
             check(old["config"] == str(tx.config), "Use the original --config or BRIDGE_HOME for this install")
         cfg = configuration(a, tx, old, report)
         report["cron"] = onboarding(a, selected)
+        if SHARED in selected:
+            report["memory_setup"] = {
+                "guide": "shared-memory/GUIDE.md", "helper": "shared-memory/memory.py",
+                "next": "confirm_private_space", "space_access": "unverified",
+                "migration": "separate_opt_in", "schedule": "not_applied",
+            }
         new = encoded(dict(project="muse-chatgpt-bridge", version=VERSION, preset=preset,
                            modules=sorted(selected), files=hashes, dirs=sorted(dirs),
                            config=str(tx.config), state_dir=str(cfg["state_dir"]), **tx.layout.binding(), **memory))
@@ -613,7 +622,7 @@ def main():
         print(f"muse-chatgpt-bridge {VERSION} — {report['status']}")
         for change in report.get("changes", []):
             print(f"  {change['action']:7} {change['path']}")
-        for key in ("environment", "installed_version", "modules", "configuration", "cli", "cron"):
+        for key in ("environment", "installed_version", "modules", "configuration", "cli", "cron", "memory_setup"):
             if key in report:
                 print(key, json.dumps(report[key], indent=2))
         if code:

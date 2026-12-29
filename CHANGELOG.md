@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-beta.8 · Guided shared memory
+
+- New installs prepare all four features. Upgrades preserve installed modules.
+- Muse prepares a private index, rules, five ordinary topic pages, a test and a checklist. Optional sensitive topics use separate pages and manual sync.
+- English and Chinese prompts guide ChatGPT setup and optional review of selected history. No archive is required.
+- A local helper binds page IDs, caches verified records, queues corrections, checks quota and compares read-backs. Unresolved edits stay pending.
+- Muse applies remote edits and manages any approved job. Automatic sync stays off until reported tests and separate approvals. Live Space behavior, independent first installs and actual scheduling still need field testing.
+- Pause existing jobs and review older pages before upgrading. Never overwrite an old cache or import earlier table formats automatically. See [upgrade instructions](docs/INSTALL-PRESETS.md).
+
 ## 0.1.0-beta.7 · First public beta
 
 The first public build focuses on one question. Can a new Muse workspace produce a trustworthy preview before changing anything?

@@ -1,4 +1,4 @@
-# Architecture for v0.1.0-beta.7
+# Architecture for v0.1.0-beta.8
 
 ## From a request to a decision
 
@@ -57,7 +57,7 @@ event deserves analysis. Automatic foreground calls stop at L2. The L3
 gate requires a declared user initiator and explicit xhigh request. Muse
 tracks the two automatic calls per task. Each audit ID identifies one call.
 
-The three Python commands share two sibling files. All use the standard library.
+The Python commands share common runtime code. All use the standard library.
 
 - `bridge_common.py` loads one validated configuration per invocation, resolves
   paths, validates the CLI version and provides safe command-line errors.
@@ -69,9 +69,19 @@ The three Python commands share two sibling files. All use the standard library.
   function. A background identity is accepted only by the internal function.
 - `scheduled-advisor/scheduled_advisor.py` selects a class, pool, caller and
   allowed effort, then calls the shared execution function in process.
-- Shared memory is an experimental assistant protocol. The Python bridge
-  neither executes Space writes nor verifies their receipts. The open questions
-  in the shared-memory skill remain open.
+- `shared-memory/memory.py` prepares topic pages and binds a private cache
+  to the selected Space. It reviews approved candidate lists, holds pending
+  corrections, compares the baseline with fresh page data and verifies
+  supplied read-backs. A process lock serializes private file changes. An
+  active round ID prevents overlapping rounds across separate invocations.
+  The helper checks ordinary quota before a round. Muse owns remote tool
+  calls, verification of permissions and actual job registration.
+- The helper checks the identified table on each selected page. It rejects
+  inconsistent links, missing rows, duplicate keys and changes outside the
+  planned records. A disputed value stays pending alongside the current
+  remote value until resolved. An interrupted round requires reconciliation.
+  A schedule request records consent and reported tests. It cannot prove
+  that a platform performed the tests or ran a job.
 
 ## Execution and failure boundaries
 

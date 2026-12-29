@@ -12,7 +12,7 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-VERSION = "0.1.0-beta.7"
+VERSION = "0.1.0-beta.8"
 # The installer binds this literal in the managed copy only.
 MANAGED_META = None
 HOME = "~/workspace/muse-chatgpt-bridge-state"

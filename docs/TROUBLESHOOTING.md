@@ -26,6 +26,13 @@ The same exit code can mean different things. Keep the command name, status and 
 | Actual model or effort is unknown | Report the requested values separately. A successful answer alone cannot verify runtime settings. | 分开列出请求值和实际值。回答成功无法证明实际模型和推理强度。 |
 | Full installed but nothing syncs | Sync starts disabled. Check setup, account tools and the supervised test page before considering automation. | 新装默认关闭同步。先检查配置、账号工具和受监督测试页，再考虑自动化。 |
 
+## If shared memory stops · 共享记忆暂停时
+
+- Ask Muse which step is pending and when the local copy was refreshed. In a new chat, have ChatGPT read a fictional marker from the private index. If it cannot, check the applicable instructions and permissions.
+- Ask Muse to retain pending changes. After an interrupted round, confirm the old worker has stopped, reconcile with a fresh read and ask before changing any disputed entry. Keep automatic writes off until checks pass.
+- 先问 Muse 哪一步还没完成、上次刷新是什么时间。新开 ChatGPT 对话，让它从私密目录找到测试标记。读不到就检查指令的适用范围和权限。
+- 请 Muse 保留待同步记录。同步中断时先确认旧任务已停，再重新读取核对。遇到冲突先让你决定。验收未通过时保持手动模式。
+
 ## Protect the ledger · 保护账本
 
 An installer preview uses `--dry-run`. A runtime `quota_manager.py doctor` can initialize a database. Never delete state to clear a warning. A Credits pause or unresolved event warrants review before dispatch. Preserve the original ledger even after uninstall.
