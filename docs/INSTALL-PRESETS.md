@@ -1,7 +1,8 @@
 # Install presets
 
-Pick a preset, or compose modules yourself subject to the dependency
-rules below. Standard is recommended. You can add modules later.
+For new guided installs, Muse explicitly requests all four modules with
+`--preset full`. The choices below are for custom setups and maintainers.
+The beta.7 command without a preset defaults to Standard for a fresh installation.
 Use the installer to maintain the MEMORY block. Muse handles cron separately.
 
 ## Presets
@@ -40,7 +41,7 @@ approval sequence, CLI verification, user login, cron, acceptance and removal.
 First confirm the actual skills directory `S` and injected MEMORY file `M`
 in Muse. A verified layout uses `~/workspace/custom-skills` and
 `~/MEMORY.md`. Run from a reviewed checkout with a trusted local CLI.
-The example below is for a new Standard installation with no saved
+The example below is for a new installation with all modules with no saved
 configuration. Set `ZONE` to the user's IANA budget timezone. Run the
 preview first and check `configuration.timezone`.
 
@@ -49,7 +50,7 @@ config and ledger and omit `--timezone` in both commands to preserve the
 saved value. For a managed upgrade, use the upgrade section below.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --dry-run --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset full --timezone "${ZONE:?}" --dry-run --json
 ```
 
 Stop here for a preview request. Only after the user approves this plan
@@ -57,7 +58,7 @@ and local CLI checks, use the same source and settings to install and
 verify the saved timezone.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --apply --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset full --timezone "${ZONE:?}" --apply --json
 python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --doctor --json
 ```
 

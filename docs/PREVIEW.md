@@ -4,6 +4,10 @@
 
 **本轮只做安装预览。** 确认 Muse 能在写入前说明计划改动。无需登录 ChatGPT 或调用 Codex。通过 Muse 对话仍会使用 Muse 服务。
 
+For guided setup, use the message on the [project home page](../README.en.md). This page covers the optional preview-only test. The download is the original beta.7 snapshot. The prompt below explicitly requests every module.
+
+想让 Muse 带你装好全部功能，请直接复制[首页](../README.md)那段话。本页只用于预览。下载包保留了发布时的文档，下面的指令已明确要求包含共享记忆。
+
 ## 1 · Get the source / 获取源码
 
 Open **Releases** on the repository page, select **v0.1.0-beta.7** and download **Source code (zip)**. Keep the original archive. A side chat may share an existing workspace. Use a fresh, independent workspace for first-install feedback. Keep active setups untouched.
@@ -12,9 +16,9 @@ Open **Releases** on the repository page, select **v0.1.0-beta.7** and download 
 
 ## 2 · Attach the ZIP and send one message / 附上原始压缩包并发送
 
-> Use only the attached source for v0.1.0-beta.7. Extract regular files into a fresh private temporary folder. Check the source and follow INSTALL_FOR_MUSE.md. Confirm the active skills and MEMORY locations and my budget timezone. Run just one Standard preview with --dry-run --json. Stop if this workspace already has an installation or if permissions, source or paths are uncertain. Report version, modules, planned count, timezone, CLI status and blockers without personal paths or notes. No installation, login, model calls, task changes or Space access.
+> Use only the attached source for v0.1.0-beta.7. Extract regular files into a fresh private temporary folder. Check the source and follow INSTALL_FOR_MUSE.md. Confirm the active skills and MEMORY locations and my budget timezone. Preview all four modules, including shared memory. Run only --preset full --dry-run --json. Stop if this workspace already has an installation or if permissions, source or paths are uncertain. Report version, modules, planned count, timezone, CLI status and blockers without personal paths or notes. No installation, login, model calls, task changes or Space access.
 
-> 只用附件中的 v0.1.0-beta.7 源码。将常规文件解压到空的私有临时目录，审阅源码和 INSTALL_FOR_MUSE.md，确认当前技能目录、MEMORY 位置及我的预算时区。只运行一次 Standard 安装预览，带 --dry-run --json。已有安装或权限、来源、路径不明确时停下。只报告版本、模块、计划改动数、时区、CLI 状态和阻碍，隐去私人路径和笔记。不安装、不登录、不调用模型、不改任务、不访问 Space。
+> 只用附件中的 v0.1.0-beta.7 源码。将常规文件解压到空的私有临时目录，审阅源码和 INSTALL_FOR_MUSE.md，确认当前技能目录、MEMORY 位置及我的预算时区。预览包含共享记忆的四项功能，只运行一次 --preset full --dry-run --json。已有安装或权限、来源、路径不明确时停下。只报告版本、模块、计划改动数、时区、CLI 状态和阻碍，隐去私人路径和笔记。不安装、不登录、不调用模型、不改任务、不访问 Space。
 
 If your host asks for execution approval, review the exact operation. Declining is a valid stopping point. Never bypass a refusal. The installer reads local settings and memory to plan changes. It should leave the workspace unchanged. Do not approve further steps as part of the preview.
 
@@ -26,14 +30,14 @@ This abridged result comes from a synthetic home with no CLI. The host used UTC 
 
 以下为临时目录的模拟结果摘要。主机使用 UTC，预览指定东京时区。请核对自己的预算时区。实际改动数可能不同。
 
-| Field / 字段 | Simulated Standard preview / 模拟结果 |
+| Field / 字段 | Simulated full preview / 模拟结果 |
 |---|---|
 | Version / 版本 | `0.1.0-beta.7` |
 | Exit / 退出码 | `0` |
 | Status / 状态 | `preview`, `dry_run=true` |
-| Modules / 模块 | `codex-advisor`, `quota-manager`, `scheduled-advisor` |
+| Modules / 模块 | `codex-advisor`, `quota-manager`, `scheduled-advisor`, `shared-memory` |
 | Budget timezone / 预算时区 | `Asia/Tokyo` |
-| Planned changes / 计划改动 | 24 |
+| Planned changes / 计划改动 | 34 |
 | CLI | `missing` |
 | Sign-in, quota, Space / 登录、额度、Space | `unverified` |
 

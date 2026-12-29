@@ -7,6 +7,54 @@ Use their locale if the conversation gives no indication. Keep file names,
 options and JSON keys literal. Ask only for choices or authorizations you
 cannot infer safely.
 
+## Guide the user, one step at a time
+
+Treat “帮我安装这个项目” or “help me install this” as a request for guided setup.
+If the user supplies the project link with this request, retrieve the project
+and start with the review and local preview. Use the verified working copy
+and keep its revision fixed. Obey any narrower constraints and host approvals.
+For a **new installation**, offer all four capabilities together. Internally,
+pass `--preset full` explicitly to both preview and apply. The beta.7 installer
+falls back to Standard when that argument is omitted. Do not show a package
+menu, ask the user to select L or B numbers, or make them type shell commands.
+Respect a narrower request. A preview ends after the plan. A link alone does
+not authorize installation. Retain the current scope on upgrades and check
+for an existing installation before changing anything.
+
+**All features included** means installing the advisor, quota manager, scheduled
+advisor and shared-memory instructions. It does not grant account access,
+permission to spend Credits, approval for live inference, permission to edit a
+job, permission to read or write a Space, or consent to store sensitive data.
+
+Never request a ChatGPT data export, its download link or a bulk chat
+archive for installation or memory setup. Start with blank templates.
+
+Use the user's language. At each step, tell them the result in one sentence
+and ask only for the next missing action. Wait for that answer before the
+dependent operation. Keep track of completed steps in this conversation.
+With an existing approval, continue within its scope without asking again.
+When the user comes back, verify what actually persisted before resuming.
+The examples below are prompts, never evidence that a step succeeded.
+
+| Step | What to do and when to pause | Example to say in Chinese |
+|---|---|---|
+| 1. Inspect | Check host, existing setup and timezone. Preview all features using steps 1–2. Present the changes and wait before applying. | 我先检查能不能装，给你看改动清单。预览不会改你的设置。 |
+| 2. Prepare Codex | Check for a compatible trusted CLI. If missing, explain the separate download and get permission. Handle the technical work in step 3 yourself when allowed. | 需要在 Muse 的工作区安装 OpenAI 的连接工具 Codex CLI。可以现在安装吗？ |
+| 3. Connect | Follow the private sign-in procedure in step 3. Reuse a working sign-in with permission. No private user-only code display means login pending. | 请在官方页面核对账号并授权。完成后告诉我就好，不要发验证码。 |
+| 4. Activate and test | Apply the approved plan per step 4. Ask for a fresh conversation only when needed. Verify discovery and quota separately. Request permission before a small real test as in step 7. | 我可以用一道虚构的小题测试 GPT 吗？这会用到一点额度。 |
+| 5. Share selected facts | Walk through step 6 first. Check availability with permission. Guide the user through one private page at a time. Start with fictional test data and keep unverified sync supervised. | 你能在 ChatGPT 里看到 Space 吗？可以的话，请先建一个只有你能访问的 Space。 |
+| 6. Schedule | Follow step 5 for individually approved job changes. Offer a separate sync schedule only after the Space checks pass. Do not enable it during installation. | 我建议只在有值得分析的新发现时才请 GPT 帮忙。要先看我建议调整的任务吗？ |
+| 7. Report | Use the independent results in step 7 below. Do not infer activation from installed files. | 我会把已经能用的功能、还没验证的功能和下一步分开列出来。 |
+
+If a dependency is missing, tell the user what it affects. Continue independent
+approved work when safe. For example, lack of Space leaves memory sharing
+pending and does not prevent verified chat advice. A permission refusal ends
+that operation. Never bypass it, silently switch to another account or claim
+a smaller installation was the complete one. Offer one clear next step
+instead of a terminal transcript. Keep the four capabilities in the plan
+even if a later authorization or tool is pending. Never infer that selecting
+the full feature set authorizes automatic page edits, paid use or job changes.
+
 ## 1. Get and verify the source
 
 **Respect the requested scope.** A bare link identifies a project. Check
@@ -67,7 +115,7 @@ copy for subsequent operations. If it changes, verify it and preview again.
 The preview runs Python from the reviewed source. An execution approval may be required
 even after read access succeeds. If the host requests approval, pause and
 describe the verified revision, the exact operation, its target and the
-expected effects. For example, “May I run one local Standard preview?
+expected effects. For example, “May I run one local preview of all features?
 It reads the local bridge configuration and MEMORY file to plan changes.
 It leaves settings untouched and will not sign in or contact a model.”
 
@@ -104,19 +152,12 @@ removal using its original locations. Preserve the original ledger and config.
 Use a private local POSIX filesystem, Python 3.9 or newer and SQLite 3.30
 or newer. No pip packages are needed.
 
-Review the [presets](docs/INSTALL-PRESETS.md) briefly in the user's language.
-
-| Choice | What changes |
-|---|---|
-| Lite | Adds live chat advice and a quota check before every call. Choose this for chat only. |
-| **Standard** | Recommended. Adds budgeted advice for selected scheduled tasks. Tasks stay unchanged until confirmed. |
-| Full | Adds experimental ChatGPT Space instructions and templates. New installs start with sync, sensitive recording and automated approval off. |
-
-For example, offer Standard with the detected language and timezone. Explain
-that judgment calls may send relevant context to ChatGPT through the user's
-CLI, subject to quotas. Simple tasks stay in Muse. Let the user change
-preferences together. Skip questions they already answered. Keep the current
-selection and settings on upgrades unless the user requested a change.
+For a first installation, describe the plan in ordinary language. The
+user gets chat advice, quota checks, scheduled advice and instructions for
+sharing selected facts. Explain that advice can send selected information
+through Codex. Confirm costs and access separately. Keep the original settings
+for upgrades. See [advanced configuration](docs/INSTALL-PRESETS.md) only if
+the user requests a different scope.
 
 ## 2. Preview locally
 
@@ -137,7 +178,7 @@ the budget timezone and ledger in place.
 | Situation | What to pass |
 |---|---|
 | First installation, no saved config | Set `ZONE` to the user's stated IANA budget timezone or confirmed session zone. Ask once if unclear. Pass `--timezone` in both preview and apply. The VM clock may differ. |
-| Reinstall after uninstall, config retained | Confirm the desired preset and reuse the original config and ledger. Omit `--timezone` to preserve the saved zone even if the session zone changed. |
+| Reinstall after uninstall, config retained | Check the previous scope and reuse the original config and ledger. Omit `--timezone` to preserve the saved zone even if the session zone changed. |
 | Routine managed upgrade | Use `--upgrade --dry-run` as in step 8. Preserve the existing preset and timezone by omitting those overrides. |
 | Conflicting `BRIDGE_TIMEZONE` | Stop and explain the conflict. Do not silently move the budget boundary. |
 
@@ -145,14 +186,14 @@ Only change a saved zone at the user's request. Check the resulting
 `configuration.timezone` before applying. The examples below assume a
 first installation with no saved config.
 
-### Preview a new Standard installation
+### Preview a new installation with all features
 
 Pass individual arguments through the command tool. With a shell, quote
 every path as shown. Never interpolate task text, model answers, login
 codes or untrusted command output into commands.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --dry-run --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset full --timezone "${ZONE:?}" --dry-run --json
 ```
 
 Use the returned JSON, including the exit code. Omit `--json` for human
@@ -213,8 +254,8 @@ Repeat the config and CLI path options when applicable. The installer
 `--doctor` does not accept `--timezone`, `--language`, `--model` or preset
 selection. Check the proposed timezone in the preview and the saved
 timezone in the post-install doctor report. Before installation,
-doctor evaluates default Standard or the existing selection. Use the actual
-preset preview for a file plan. Doctor and apply probe local Node/npm
+doctor evaluates the CLI with its built-in defaults or existing selection.
+Use the explicit Full preview to see the actual file plan. Doctor and apply probe local Node/npm
 versions if present, then the exact Codex version and help for
 `exec` and `app-server` in a temporary home. No account or inference
 command is part of these probes. Check for JSON events, ephemeral calls,
@@ -285,10 +326,10 @@ mode skip this step and report authentication as unverified.
 Pause workers, avoid concurrent edits and keep a private backup. Use the
 reviewed source and the exact selection and overrides from the approved
 preview. If the plan has changed, preview again. The following example
-is for a **new** Standard installation with an approved timezone.
+is for a **new** Full installation with an approved timezone.
 
 ```sh
-python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset standard --timezone "${ZONE:?}" --apply --json
+python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --preset full --timezone "${ZONE:?}" --apply --json
 python3 -I -B install.py --skills-dir "${S:?}" --memory-file "${M:?}" --doctor --json
 ```
 
@@ -306,7 +347,7 @@ observe it. Local reference files are under `.muse-chatgpt-bridge/reference/`
 in the metadata root. Workers can run without the source checkout. Use the
 reviewed release for installer commands.
 
-For custom selection replace `--preset standard` in both the preview and
+For custom selection replace `--preset full` in both the preview and
 apply commands with one option below. Preserve existing settings when
 adding or removing modules. Never pass the selection to `--doctor`.
 
@@ -390,6 +431,31 @@ fresh quota approval for each sync. Keep sync disabled or supervised while
 any gate is unverified. Never enable unattended writes without all acceptance
 checks and separate explicit consent.
 
+### Help the user build the Space without technical setup work
+
+1. Explain why a private Space is needed and obtain consent before accessing
+   it. Confirm that this account exposes Space and the required tools.
+   If unavailable, keep this feature pending. Do not offer public links as a workaround.
+2. Ask the user to create a private Space. Supply the contents for **one page
+   at a time** from the selected templates, in the user's language. Start with
+   the index and protocol, then ordinary topic pages, a sync test and a checklist.
+   Leave out the sensitive page unless the user opts in. Do not populate real
+   personal data from older conversations during setup.
+3. Help link the pages from the index. Identify each approved page privately
+   using authorized tools when available. Handle IDs and configuration yourself.
+   Ask the user to confirm page titles and ownership without posting private links
+   or secrets publicly. Configure the local cache, pending changes and last-sync
+   record only with approval. The installer copies templates, not a running sync service.
+4. With read access, ask the user to put an invented marker on the test page
+   in ChatGPT. Read it back without being told the answer. With separate write
+   consent, change only that test entry and have the user ask ChatGPT to read it
+   in a fresh conversation. Keep the invented values out of native memory.
+5. Work through the full acceptance checklist, including repeat and conflict
+   tests and an approved non-sensitive correction. Only after all required
+   checks pass, offer scheduled sync as a separate opt-in. Suggest four times
+   daily in the confirmed local timezone. Verify the schedule and the first
+   actual run independently. Until then keep unverified writes supervised.
+
 ## 7. Acceptance and truthful handoff
 
 Record each stage as verified, pending, skipped or failed. Use the user's
@@ -424,7 +490,7 @@ uncertain result or active pause, stop delegation. Do not clear a pause on
 the user's behalf. A foreground maximum-effort request requires an explicit
 user request and both declaration flags. Automatic escalation stops at L2.
 
-An example offline handoff is “Standard files and local CLI checks passed.
+An example offline handoff is “All four modules and local CLI checks passed.
 Muse discovery and login are still unverified. No scheduled tasks changed.
 Space is disabled. No live request was sent.”
 

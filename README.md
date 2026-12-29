@@ -1,76 +1,78 @@
-# muse-chatgpt-bridge
+# 让 Muse 和 ChatGPT 一起帮你
 
-![Public beta](https://img.shields.io/badge/public_beta-0.1.0--beta.7-7157C7) ![Python](https://img.shields.io/badge/Python-3.9%2B-276749) [![MIT](https://img.shields.io/badge/license-MIT-2877A8)](LICENSE)
+[English](README.en.md) · [跟着 Muse 安装](README.zh-CN.md) · [给 Muse 的操作指南](INSTALL_FOR_MUSE.md)
 
-**English** · [简体中文](README.zh-CN.md) · [Install with Muse](INSTALL_FOR_MUSE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+你可以继续像平时一样跟 Muse 聊天。**在 Muse 里说过的偏好，ChatGPT 也能通过共享页查到。遇到难题，Muse 会主动判断要不要请 GPT 一起分析。**
 
-Let Muse ask a second model for help when a decision gets complicated. Muse gathers the evidence, consults ChatGPT through the official Codex CLI, checks the answer and stays responsible for any action you authorize.
+## 把这段话发给 Muse
 
-**v0.1.0-beta.7 · Offline tests passed.** Live Muse integration, first-time sign-in and account compatibility still need verification. This independent project is unaffiliated with OpenAI or Meta.
-
-**Try the public beta.** Open **Releases → v0.1.0-beta.7 → Source code (zip)**. [Attach the ZIP to Muse for a preview](docs/PREVIEW.md). You can stop before installation, sign-in or any Codex call. A blocked preview is useful feedback too.
-
-## One decision, three outcomes
-
-| Situation | What you should see |
-|---|---|
-| “Which train leaves earlier?” | Muse compares the two times directly. |
-| “Is saving $30 worth a nonrefundable ticket and a tight connection?” | Muse can ask GPT to compare the risks, then check the details with you. |
-| A monitor finds the same offer a second time | The scheduled advisor can reject the duplicate event before another call. |
-
-[How requests flow](docs/ARCHITECTURE.md) · [Report an installation issue](docs/PREVIEW.md) · [Changes](CHANGELOG.md)
-
-Muse judges complexity from the installed instructions. The Python code checks quota and enforces limits when a call reaches it. A script cannot ensure that Muse recognized every complex question.
-
-## Preview from a repository link
-
-Send the message below with the link to the v0.1.0-beta.7 release tag. For chat only, replace **Standard** with **Lite**.
-
-> You may fetch the source from this link into a temporary directory. Follow INSTALL_FOR_MUSE.md, verify the revision and run only the local Standard preview. Report the version, budget timezone, proposed changes and any conflicts. Stop before installation, login, model calls, task changes or Space access.
-
-For an offline preview, attach a reviewed copy and replace the first sentence with “Use only the attached source, without network access.”
-
-Public downloads require no GitHub token. Keep credentials out of chat. Muse may need separate approval to run the preview. Check the paths and timezone before approving installation. Keep the reviewed copy for upgrades and removal.
-
-| Preset | Includes | What still needs setup |
-|---|---|---|
-| Lite | Live advice and quota checks | Confirm the CLI, user account and model availability |
-| **Standard** | Lite plus budgeted advice for scheduled tasks | Approve and verify selected task edits in Muse |
-| Full | Standard plus experimental shared memory | Set up private Space pages and test access separately |
-
-The bridge uses the Python standard library on a local POSIX filesystem with Python 3.9+ and SQLite 3.30+. Native Windows is unsupported. The default configuration expects Codex CLI 0.180.0. The installer checks a local executable and can suggest a separate installation. It never downloads the CLI or signs in for you.
-
-For a new sign-in, Muse needs a private way to show the temporary code **only to you**. You approve in the browser. If that channel is unavailable, sign-in stays pending. Keep codes and credentials out of chat.
-
-## Control cost and privacy
-
-- **Live questions.** Simple requests stay with Muse. Automatic advice uses medium or high effort. Request xhigh explicitly. Asking for more reasoning never grants permission to use paid Credits.
-- **Scheduled work.** A fixed check or reminder can run without delegating. Ordinary monitoring is eligible only when a new event requires judgment. The default caps are 15 background calls per month and 2 non-priority calls per day. No scheduled job has xhigh permission on a fresh install.
-- **Low quota.** The lower remaining percentage of the two supported windows governs each call. Below the default 5% foreground threshold, even a direct request is blocked without separate permission for possible Credits use on that call. An invalid quota snapshot blocks all calls. Muse can continue its own work. Eligible background analysis can wait for a host-managed retry.
-- **Paid use is still possible.** Other clients and calls in progress can consume the remaining quota. An unexpected balance drop or failed reconciliation pauses further bridge calls for review. If any charge is unacceptable, leave automatic advice disabled.
-- **Context.** Only send the evidence needed for the task. The bridge keeps a local ledger and a diagnostic log without prompt or answer text. Read-only execution does not guarantee that every connected tool is blocked. Never share credentials, private installation backups or real logs in an issue.
-
-Full provides a protocol and page templates for selected facts. It does not import chat history or automatically synchronize either assistant’s native memory. Space sync, sensitive recording and automated approval start disabled. Review the [experimental checklist](modules/shared-memory/space-templates/08-integration-checklist.md) before enabling any writes.
-
-## Verify the setup
-
-Report each result separately. A successful local installation confirms only the first step.
-
-1. Check local files and CLI options.
-2. In a fresh Muse session, verify that the selected skills are visible and the rules load once.
-3. With permission, verify account access and the quota response.
-4. With separate permission, send a fictional question for a live inference test. This can consume quota.
-5. If task edits were approved, read back the scheduled tasks and compare the changes.
-6. If experimental shared memory is enabled, verify Space sync separately.
-
-For contributors, run the bundled offline suite from the project root.
-
-```sh
-python3 -B -m unittest discover -s tests -v
+```text
+帮我安装这个项目的全部功能。
+请先预览要改的内容，再一步步带我装好。
+需要我登录、授权或建页面时，一次告诉我一件事。
+https://github.com/ethanzhuo2026/muse-chatgpt-bridge
 ```
 
-The beta.7 source archive includes 88 bundled tests using temporary workspaces and simulated services. No live account is needed for these tests.
+不用先下载文件、选版本或学命令，**也不用把 ChatGPT 聊天记录导出给 Muse**。Muse 会检查自己的工作区能不能运行程序，并带你确认 ChatGPT 账号能否使用 Codex 和 Space。
 
-[Presets and migration](docs/INSTALL-PRESETS.md) · [Settings](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Example jobs](examples/example-jobs.md) · [MIT license](LICENSE)
+首次安装会一起准备好**共享记忆、智能问答、定时任务分析和额度检查**。涉及账号和数据时，Muse 会先问你。
 
-[Contributing](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [First preview](docs/PREVIEW.md)
+## 安装时，我要做什么？
+
+| 进行到哪一步 | Muse 来做 | 你来做 |
+|---|---|---|
+| 1 · 先看安装计划 | 检查环境、已有设置和要改的文件 | 核对后决定是否安装 |
+| 2 · 接通 ChatGPT | 检查并按需安装 Codex CLI，也就是 Muse 请 GPT 帮忙时用的官方工具 | 按提示在官方页面登录 ChatGPT，确认授权 |
+| 3 · 试一次 | 装好功能，检查新对话能否识别，再用虚构问题测试 | 按提示开新对话，决定是否用一点额度做测试 |
+| 4 · 建立共享记忆 | 给你页面模板，带你验证两边能否读到同一条测试记录 | 在 ChatGPT 创建私密 Space 和页面，决定哪些内容可以共享 |
+| 5 · 设置定时任务 | 逐项说明哪些任务值得请 GPT 分析，何时同步记忆 | 确认后才启用相应任务和同步时间 |
+
+**这是公开测试版。** 如果没有安全的登录入口，Muse 会把登录标为待完成。账号没有 Space 时，仍可单独使用已接通的 GPT 分析。不要在聊天中发送密码或验证码。[查看每一步的示例对话](README.zh-CN.md)
+
+## 共享记忆 · 换个助手，不用再讲一遍
+
+比如你告诉 Muse，**“以后比较酒店，先给我一张表。”** Muse 当下就可以照做。你同意共享后，这条偏好会在下次同步时写进私密的 ChatGPT Space。下次在 ChatGPT 里说“请按共享页里的偏好比较这三家酒店”，它就能在有权限的情况下查到那条记录。
+
+```mermaid
+flowchart TD
+    A["你告诉 Muse 一个新偏好"] --> B["Muse 本地记忆和待同步改动"]
+    B -->|"同步时写入已同意的改动"| C[("你的私密 ChatGPT Space")]
+    C -->|"同步时更新本地副本"| B
+    D["你在 ChatGPT 里确认的决定"] -->|"请它记到共享页"| C
+    C -->|"按需查阅"| E["ChatGPT 根据共享记录回答"]
+```
+
+反过来也一样。你在 ChatGPT 里决定“酒店只看可免费取消的”，请它写进共享页。同步完成后，Muse 就能按新条件筛选。
+
+- **日常聊天**用 Muse 自己的记忆、上次同步的副本和刚做的更正。平时查偏好，Muse 直接在本地找。
+- **想马上更新**就说“同步记忆”。通过双向测试并得到你同意后，可以每天自动同步四次，时间可改。两边改了同一条又无法判断时，保留两个版本，请你决定。
+- **你决定共享范围。** 只有选中的信息进入共享页。原生记忆和全部聊天历史不会自动合并。共享记忆仍在测试，写入和敏感信息记录默认关闭。
+
+## 智能调用 Codex · 什么时候值得多想一步？
+
+日常对话里，Muse 先判断问题难度。需要 GPT 帮忙时，它通过 Codex 传递必要的背景，核对建议后再回答你。
+
+| 你怎么问 | Muse 怎么做 |
+|---|---|
+| “这两班车哪个先到？” | **L0 · 自己处理**，直接比较时间 |
+| “省 30 美元，但不能退票，还要换车，值得吗？” | **L1 · 综合比较**，请 GPT 权衡价格、时间和风险 |
+| “两份退改规定说法矛盾，帮我查清适用条件。” | **L2 · 深入分析**，核对证据，指出还有什么不确定 |
+| “这次用最高强度再查一遍。” | **L3 · 最高强度**，日常对话中只在你明确要求时使用 |
+
+你也可以直接说“这次你自己处理”“直接问 GPT”或“让 GPT 独立复核”。
+
+**定时任务也会挑时机。** 例如每天帮你看一次酒店价格，并不意味着每天都要问 GPT。
+
+| 任务 | 什么时候问 GPT |
+|---|---|
+| **B0 · 固定检查**，如低于指定价格就提醒 | Muse 按规则执行，全程自己处理 |
+| **B1 · 普通监控**，如搜索新优惠 | 只有新发现需要权衡时才问。普通任务默认用这一档 |
+| **B2 · 重点跟踪**，如重要规则更新 | 按事先约定的事件、分析强度和次数上限处理 |
+
+**会花钱吗？** 安装预览不用 GPT 额度。正式调用前会检查额度，同一任务里已经分析过的事件会跳过。真实分析和记忆同步可能消耗额度。Muse 不会自行批准使用付费 Credits，但正在运行的请求仍可能在额度用尽后产生费用。[费用和隐私说明](docs/SECURITY.md)
+
+---
+
+**muse-chatgpt-bridge · v0.1.0-beta.7**　独立开源项目，与 Muse 和 OpenAI 无隶属关系。已通过离线测试，新用户安装、账号兼容性和共享同步仍需实测。
+
+[安装遇到问题](docs/TROUBLESHOOTING.md) · [只做预览](docs/PREVIEW.md) · [技术原理](docs/ARCHITECTURE.md) · [更新记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
