@@ -30,8 +30,8 @@ Compare `configuration.timezone` in the preview and post-install doctor.
 The doctor command reads the configuration and rejects `--timezone`.
 Use `--language`, `--timezone`, `--model` (all three tiers), `--cli` and
 `--cli-version` to select preferences explicitly. The installer preserves
-existing settings and migrates compatible beta.2 through beta.6 versions to
-beta.7 before validation. Unknown versions stop the operation.
+existing settings and migrates compatible beta.2 through beta.7 versions to
+beta.8 before validation. Unknown versions stop the operation.
 
 For manual installs, an explicit `BRIDGE_CONFIG` selects exactly that file. A missing explicit file
 stops the command. Otherwise the bridge checks the home file, then the project
@@ -50,7 +50,7 @@ installs require overrides to match the selected settings.
 
 | Key | Default or rule |
 |---|---|
-| `version` | `0.1.0-beta.7` |
+| `version` | `0.1.0-beta.8` |
 | `state_dir` | Bridge home. Override with `BRIDGE_STATE_DIR` |
 | `timezone` | `UTC`. Override with `BRIDGE_TIMEZONE`. Named zones need system timezone data |
 | `language` | `en`, a preference for Muse |
@@ -112,14 +112,15 @@ information as a label.
 
 ## Experimental shared memory
 
-The following are local instructions for the assistant. The Python advisor
-does not run synchronization. Keep `shared_memory.enabled` false until setup
-is complete. Store the private Space ID in `shared_memory.space_id`, the root
-in `shared_memory.pages.root`, and other topic IDs in that same pages map.
-When enabled, the Space ID and every Page ID must be strings containing
-at least one non-whitespace character.
-Set `shared_memory.cache_dir` locally if needed. The skill suggests
-`shared-memory-cache` under the state directory.
+Use the installed shared-memory GUIDE.md. Fresh installs leave
+`shared_memory.enabled` false. After approval the helper's `connect` command
+records the private Space ID, root and unique page IDs in the local config
+and initializes a private cache. Enabling local use does not enable writes
+or a scheduled job. Keep `shared_memory.cache_dir` empty for the default
+`shared-memory-cache` under the private state directory. A custom cache must
+be a separate owner-only subdirectory of state, outside the advisor workdir.
+Only a managed installation can use live state commands. The format 1 table
+marker is required. Reconcile legacy layouts by hand before any import.
 
 The example `shared_memory.sync_times` lists four local times. They do not
 create cron entries. Leave `sensitive_topics_auto_record` false. Explicit

@@ -1,22 +1,9 @@
-<!-- Blank template. One row per project/decision; update status
-     instead of deleting history you may want to audit. -->
+# Projects and decisions
 
-# Projects and Decisions
-
-## Active projects
+Record goals, dates, decisions and their reasons. Use separate keys such as projects.garden.next_step and projects.garden.deadline.
 
 | Key | Value | Status | Source | Updated |
 |---|---|---|---|---|
-| project.[slug].goal | [one-line goal] | active | [user] | [YYYY-MM-DD] |
-| project.[slug].next_step | [next concrete step] | active | [user] | [YYYY-MM-DD] |
-| project.[slug].deadline | [YYYY-MM-DD or none] | active | [user] | [YYYY-MM-DD] |
+| _topic | projects | schema | bridge | 1 |
 
-## Decisions
-
-| Key | Value | Status | Source | Updated |
-|---|---|---|---|---|
-| decision.[slug] | [what was decided and why, one line] | active | [user] | [YYYY-MM-DD] |
-
-<!-- Example (fictional):
-     project.garden-planner.goal | Plan spring vegetable beds | active | user | 2026-01-15
-     decision.garden-planner | Raised beds over in-ground: better drainage | active | user | 2026-01-15 -->
+Keep the first row as the format marker. Add one approved fact per row using the memory protocol.

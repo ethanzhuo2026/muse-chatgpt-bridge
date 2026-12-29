@@ -17,7 +17,7 @@ https://github.com/ethanzhuo2026/muse-chatgpt-bridge
 
 The preview reads local settings and the memory file to check for conflicts. It leaves the workspace unchanged. Review the features, any previous installation and the timezone used for daily limits before approving installation.
 
-If Muse cannot reach GitHub, attach the original [beta ZIP](https://github.com/ethanzhuo2026/muse-chatgpt-bridge/archive/refs/tags/v0.1.0-beta.7.zip) and send the message below. If the host blocks execution, stop and leave your existing setup intact.
+If Muse cannot reach GitHub, attach the original [beta ZIP](https://github.com/ethanzhuo2026/muse-chatgpt-bridge/archive/refs/tags/v0.1.0-beta.8.zip) and send the message below. If the host blocks execution, stop and leave your existing setup intact.
 
 ```text
 Use the attached instructions to preview all features, including shared memory.
@@ -40,16 +40,15 @@ If Muse has no private way to show the code, leave sign-in pending. If you are a
 
 You can decline the live test. In that case, the connection remains unverified. Approving a test does not authorize paid Credits.
 
-## 4 · Try sharing one preference
+## 4 · Build your shared memory
 
-> Muse might ask, “Do you see Space in ChatGPT? If so, please create a private Space and tell me when it is ready.”
+> Muse might ask, “I can prepare pages for your background, preferences, projects, daily life and trips. Would you like to start with these?”
 
-1. Muse supplies templates for the index, memory rules, preferences, projects and a test page. Create one page at a time.
-2. Keep the pages private. Let Muse confirm their locations and check read access. Approve a test write separately. Never post private page links on GitHub.
-3. Ask ChatGPT to put a made-up phrase such as “blue kite” on the test page. Ask Muse to sync and read it back without revealing the answer. Then have Muse change the phrase and ask ChatGPT to read it in a fresh chat.
-4. After the read, write, repeat and conflict checks pass, verify one non-sensitive preference you want to share. Leave automatic writes off until the checks pass and you approve them.
-
-If Space is unavailable or the two sides disagree, ask Muse where it stopped. Keep unsynced changes local.
+1. **Confirm the destination.** Muse prepares an empty kit with an index, rules, the chosen topics, a test page and a checklist. Let it guide you through creating a private Space. Where tools permit, approve creation together. Otherwise follow the one-page steps.
+2. **Connect ChatGPT.** Ask Muse for [the ChatGPT prompts](modules/shared-memory/CHATGPT.md). Use the continuing instructions with your private index link in relevant conversations. Muse handles page identifiers and the local copy. Never publish private links.
+3. **Test both directions.** Ask ChatGPT to save a made-up phrase on the test page. Ask Muse to read it without telling it the answer. Approve a different test entry from Muse and ask a fresh ChatGPT chat to find it. Muse also checks repeats and conflicting edits.
+4. **Choose what to keep.** Start empty or ask each assistant for up to five facts it can actually see. Approve just the entries you want. Review any disagreement. No export is needed. Sensitive topics require separate permission and manual sync.
+5. **Check a real correction.** Choose one ordinary fact, update it and verify both assistants read the same value once. If you skip this step or a check fails, keep automatic writes off. Ask Muse what is pending.
 
 ## 5 · Decide what runs on a schedule
 

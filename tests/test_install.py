@@ -568,10 +568,12 @@ sys.exit(install.main())
         self.assertTrue(json.loads(self.worker().stdout)["scheduler"])
         self.assertTrue((self.state / "bridge.sqlite3").exists())
         self.assertFalse(self.command(*layout, "--apply")["changes"])
-        self.command(*layout, "--upgrade", "--preset", "full")
-        self.assertTrue((self.skills / "shared-memory/SKILL.md").exists())
-        self.command(*layout, "--rollback")
+        self.assertEqual(result["preset"], "full")
+        self.assertTrue((self.skills / "shared-memory/memory.py").exists())
+        self.command(*layout, "--upgrade", "--preset", "standard")
         self.assertFalse((self.skills / "shared-memory").exists())
+        self.command(*layout, "--rollback")
+        self.assertTrue((self.skills / "shared-memory/SKILL.md").exists())
         self.assertEqual(self.memory.read_bytes().count(b"bridge:begin"), 1)
         self.command(*layout, "--uninstall")
         self.assertEqual(self.memory.read_bytes(), self.original)
@@ -639,10 +641,10 @@ sys.exit(install.main())
         self.assertEqual(json.loads(local.read_text()), raw)
 
     def test_managed_override_consistency(self):
-        self.env["BRIDGE_TIMEZONE"] = "America/Chicago"
+        self.env["BRIDGE_TIMEZONE"] = "Europe/Berlin"
         self.command("--apply", "--timezone", "UTC", code=3)
         self.command("--apply")
-        self.assertEqual(self.command("--doctor")["configuration"]["timezone"], "America/Chicago")
+        self.assertEqual(self.command("--doctor")["configuration"]["timezone"], "Europe/Berlin")
         self.worker()
         for name, value in (("BRIDGE_TIMEZONE", "UTC"), ("BRIDGE_CODEX_CLI", str(self.home / "other")),
                             ("BRIDGE_STATE_DIR", str(self.home / "other-state"))):
@@ -717,7 +719,7 @@ sys.exit(install.main())
         # beta.5 and beta.6 both bind paths and own the installed reference files.
         self.command("--apply", "--preset", "standard", *layout)
         reference = self.meta / "reference/INSTALL_FOR_MUSE.md"
-        for version in ("0.1.0-beta.5", "0.1.0-beta.6"):
+        for version in ("0.1.0-beta.5", "0.1.0-beta.6", "0.1.0-beta.7"):
             with self.subTest(version=version):
                 for path in (self.config, self.manifest):
                     record = json.loads(path.read_bytes())

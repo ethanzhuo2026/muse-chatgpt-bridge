@@ -1,4 +1,4 @@
-# Install muse-chatgpt-bridge v0.1.0-beta.7 with Muse
+# Install muse-chatgpt-bridge v0.1.0-beta.8 with Muse
 
 You are helping a Muse user who may have only supplied a repository link.
 Do the technical work for them. Speak in their conversation language,
@@ -14,15 +14,15 @@ If the user supplies the project link with this request, retrieve the project
 and start with the review and local preview. Use the verified working copy
 and keep its revision fixed. Obey any narrower constraints and host approvals.
 For a **new installation**, offer all four capabilities together. Internally,
-pass `--preset full` explicitly to both preview and apply. The beta.7 installer
-falls back to Standard when that argument is omitted. Do not show a package
+pass `--preset full` explicitly to both preview and apply. This is also the
+beta.8 default for a fresh install. Do not show a package
 menu, ask the user to select L or B numbers, or make them type shell commands.
 Respect a narrower request. A preview ends after the plan. A link alone does
 not authorize installation. Retain the current scope on upgrades and check
 for an existing installation before changing anything.
 
 **All features included** means installing the advisor, quota manager, scheduled
-advisor and shared-memory instructions. It does not grant account access,
+advisor and shared-memory setup tools. It does not grant account access,
 permission to spend Credits, approval for live inference, permission to edit a
 job, permission to read or write a Space, or consent to store sensitive data.
 
@@ -42,7 +42,7 @@ The examples below are prompts, never evidence that a step succeeded.
 | 2. Prepare Codex | Check for a compatible trusted CLI. If missing, explain the separate download and get permission. Handle the technical work in step 3 yourself when allowed. | 需要在 Muse 的工作区安装 OpenAI 的连接工具 Codex CLI。可以现在安装吗？ |
 | 3. Connect | Follow the private sign-in procedure in step 3. Reuse a working sign-in with permission. No private user-only code display means login pending. | 请在官方页面核对账号并授权。完成后告诉我就好，不要发验证码。 |
 | 4. Activate and test | Apply the approved plan per step 4. Ask for a fresh conversation only when needed. Verify discovery and quota separately. Request permission before a small real test as in step 7. | 我可以用一道虚构的小题测试 GPT 吗？这会用到一点额度。 |
-| 5. Share selected facts | Walk through step 6 first. Check availability with permission. Guide the user through one private page at a time. Start with fictional test data and keep unverified sync supervised. | 你能在 ChatGPT 里看到 Space 吗？可以的话，请先建一个只有你能访问的 Space。 |
+| 5. Set up shared memory | Walk through step 6 first. Propose a private page kit and guide creation with permission. Start with fictional test data and keep unverified sync supervised. | 你能在 ChatGPT 里看到 Space 吗？可以的话，请先建一个只有你能访问的 Space。 |
 | 6. Schedule | Follow step 5 for individually approved job changes. Offer a separate sync schedule only after the Space checks pass. Do not enable it during installation. | 我建议只在有值得分析的新发现时才请 GPT 帮忙。要先看我建议调整的任务吗？ |
 | 7. Report | Use the independent results in step 7 below. Do not infer activation from installed files. | 我会把已经能用的功能、还没验证的功能和下一步分开列出来。 |
 
@@ -153,8 +153,8 @@ Use a private local POSIX filesystem, Python 3.9 or newer and SQLite 3.30
 or newer. No pip packages are needed.
 
 For a first installation, describe the plan in ordinary language. The
-user gets chat advice, quota checks, scheduled advice and instructions for
-sharing selected facts. Explain that advice can send selected information
+user gets chat advice, quota checks, scheduled advice and guided setup
+for a private shared memory. Explain that advice can send selected information
 through Codex. Confirm costs and access separately. Keep the original settings
 for upgrades. See [advanced configuration](docs/INSTALL-PRESETS.md) only if
 the user requests a different scope.
@@ -409,52 +409,50 @@ mark onboarding pending. Never infer that copying templates changed a job.
    executions. Verify a fictional no-event case stays silent before enabling
    a schedule. Do not trigger a live run just to prove onboarding.
 
-## 6. Full and experimental shared memory
+## 6. Set up shared memory with the user
 
-A local module is only a set of instructions and blank templates. Leave
-`shared_memory.enabled`, sensitive recording and automated approval off for
-new users. Preserve an existing user's settings without treating a stored
-value as permission. Keep native memory active. Do not create a sync job or
-perform unattended writes during installation.
+After installation, open the [operating guide](modules/shared-memory/GUIDE.md),
+[ChatGPT prompts](modules/shared-memory/CHATGPT.md) and
+[checklist](modules/shared-memory/space-templates/08-integration-checklist.md).
+The installed helper is beside the [shared-memory instructions](modules/shared-memory/SKILL.md).
+Use it for local setup, review, reconciliation and schedule preparation.
+Muse or ChatGPT performs the actual Space operations. Confirm the available
+tools, permissions and ordinary quota before remote work. Keep unrelated
+features usable if Space is unavailable.
 
-With separate explicit setup and access approval, follow the installed
-[skill](modules/shared-memory/SKILL.md) and
-[acceptance checklist](modules/shared-memory/space-templates/08-integration-checklist.md).
-The user controls the Space. Start with the index and protocol, selected
-non-sensitive topic pages and a fictional test page. Keep IDs, cache,
-baseline and pending records local and private. Do not invent missing
-protocol fields. Stop if required tools or guarded edits are unavailable.
-A local config check only validates ID strings. Verify actual target identity,
-read permission, supervised write permission, read-back, no-op repeat,
-cross-session visibility and rejection of stale edits separately. Require
-fresh quota approval for each sync. Keep sync disabled or supervised while
-any gate is unverified. Never enable unattended writes without all acceptance
-checks and separate explicit consent.
+1. Ask what the user would like both assistants to remember. Suggest the
+   ordinary topics that fit, with the five-page set as a starting point.
+   Offer to start empty. Ask separately about any sensitive topic they request.
+   Never ask the user to choose technical modules or type IDs.
+2. Run `layout` and `prepare` locally. Show the proposed private destination
+   and titles. With approval, use available tools or give the user the
+   **blank** kit and ChatGPT creation prompt. Guide manual creation one page
+   at a time if necessary. Reconcile existing pages before creating more.
+   No real data during creation. Verify ownership, privacy and links.
+3. Offer the ChatGPT instructions privately. Show how to apply them to
+   relevant conversations and confirm them in a new chat. No claim of
+   automatic access to all chats. With private local storage approval use
+   `connect`, then an initial supervised pull. Never reset an existing cache.
+4. Follow the checklist in order. Test reads in both directions with a
+   fictional marker. Ask separately before any edit, including the deliberate
+   stale edit on the test page. Report unsupported checks as pending.
+5. Offer a small migration review from Muse, ChatGPT or both after fictional
+   tests. Let the owner skip history. Preview only selected, confirmed facts
+   and ask them to resolve differences. Use one approved ordinary correction
+   for end-to-end verification. Do not bulk-import or request an export.
+6. After verification, offer either manual sync or four local times daily.
+   Obtain separate consent for unattended writes and the schedule. Use the
+   helper's schedule proposal, then create or reconcile one native Muse job
+   under the approved scope. Verify the saved job and the first actual run
+   separately. Keep unknown results pending. Do not enable a schedule during
+   installation or with a pending acceptance check.
 
-### Help the user build the Space without technical setup work
-
-1. Explain why a private Space is needed and obtain consent before accessing
-   it. Confirm that this account exposes Space and the required tools.
-   If unavailable, keep this feature pending. Do not offer public links as a workaround.
-2. Ask the user to create a private Space. Supply the contents for **one page
-   at a time** from the selected templates, in the user's language. Start with
-   the index and protocol, then ordinary topic pages, a sync test and a checklist.
-   Leave out the sensitive page unless the user opts in. Do not populate real
-   personal data from older conversations during setup.
-3. Help link the pages from the index. Identify each approved page privately
-   using authorized tools when available. Handle IDs and configuration yourself.
-   Ask the user to confirm page titles and ownership without posting private links
-   or secrets publicly. Configure the local cache, pending changes and last-sync
-   record only with approval. The installer copies templates, not a running sync service.
-4. With read access, ask the user to put an invented marker on the test page
-   in ChatGPT. Read it back without being told the answer. With separate write
-   consent, change only that test entry and have the user ask ChatGPT to read it
-   in a fresh conversation. Keep the invented values out of native memory.
-5. Work through the full acceptance checklist, including repeat and conflict
-   tests and an approved non-sensitive correction. Only after all required
-   checks pass, offer scheduled sync as a separate opt-in. Suggest four times
-   daily in the confirmed local timezone. Verify the schedule and the first
-   actual run independently. Until then keep unverified writes supervised.
+For beta.7 users, stop existing jobs and preserve old pages, cache and queue
+before upgrading. The new helper expects format 1 tables. Review old records
+side by side and use a clean, separately confirmed setup for incompatible
+formats. Never overwrite an old topic page or discard pending changes.
+The managed upgrade preserves existing module choices. Offer to add
+`shared-memory` explicitly if it was not previously installed.
 
 ## 7. Acceptance and truthful handoff
 
@@ -476,7 +474,7 @@ must be reported as such. Never report an unverified state as success.
 | Account and quota | Separately authorized live `status` result for the intended account with no test variables |
 | Delegation | Optional, authorized small fictional L1 question through stdin, successful answer and post-call reconciliation |
 | Background | Confirmed task diffs, read-back and safe classification checks |
-| Shared memory | Report each Space acceptance result separately |
+| Shared memory | Report page creation, ChatGPT instructions, local binding, supervised tests, selected migration, job registration and first scheduled run separately |
 
 ```sh
 python3 -I -B "${S:?}/quota-manager/quota_manager.py" doctor

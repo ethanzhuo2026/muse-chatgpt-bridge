@@ -60,30 +60,20 @@ wait / proceed alone / Credits.
 
 ### Shared memory (Experimental)
 
-- Only enable this section after explicit setup and opt-in. Native memory stays on. Daily conversation uses native memory +
-  local cache + pending queue. **Never call Codex just to query or
-  update Space memory**. Sync only on an explicit "sync memory" request
-  or an approved schedule if the preset supports it. Missing data →
-  state last successful sync time; do not fetch on demand.
-- New facts/corrections: write native memory now, queue in pending
-  (base version, key, source, time, deletion flag); remote updates at
-  sync. Sync = pull pages, compare baseline/local/remote per key,
-  push pending with guarded edits (`block_id` + `expected_hash`),
-  read back to verify, refresh cache/manifest/last-sync, clear only
-  verified items. Unresolvable conflicts keep both versions and are
-  reported. Scheduled sync silent on success; failures reported.
-- Records keep fixed key, value, status, source, update time; one
-  current record per key; idempotent writes; never whole-page
-  overwrite. Reasoning delegation never piggybacks a sync.
-- **Sensitive topics off by default**, opt-in per topic. Never store
-  passwords/tokens/cookies, full card numbers, document numbers, or
-  scans. Page IDs live in local config only.
-- `--approve-for-me` (Space writes): not enabled by default; first
-  use needs explicit user consent and an isolated working directory.
-  Keep all writes supervised until the acceptance checklist passes,
-  including guarded conflict rejection. Follow the shared-memory skill.
+- Keep native memory on. After explicit setup, load shared-memory and
+  follow GUIDE.md. Use local lookup, pending corrections and the last
+  verified snapshot during normal chat. On a miss, state when last refreshed.
+  Never call Codex to query memory during everyday chat or GPT delegation.
+- Keep only facts the user wants shared. Use the installed helper to
+  review and queue approved changes, including selective history migration.
+  Ask about conflicts. No chat archives, test values, secrets or private IDs.
+  Sensitive topics are separate opt-ins and manual only.
+- Sync only on an explicit request or verified approved schedule. Use
+  begin, compare and finish with actual Space readings. Each Codex session
+  requires ordinary quota. Stop on unknown permissions or mismatched pages.
+  Guard each edit, verify the result and preserve unresolved queue entries.
+  No automatic writes before separate consent and all checks, including a
+  real stale-edit rejection on the fictional page. Never enable scheduling
+  in a manual-only setup. Report failures and conflicts. Quiet on success.
 
-Example (fictional): user says "I switched my home airport to
-Springfield" → update native memory, queue `profile.travel.home_airport`
-in pending, confirm locally; the Space copy updates at the next sync.
 <!-- muse-chatgpt-bridge:end preset=full -->
