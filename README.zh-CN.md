@@ -1,6 +1,6 @@
 # 第一次安装，跟着 Muse 一步步来
 
-[产品介绍](README.md) · [English](README.en.md)
+[产品介绍](OVERVIEW.zh-CN.md) · [English](README.en.md)
 
 先把下面这段话复制到 Muse。**等 Muse 告诉你下一步，再动手。** 你不用自己找安装命令。
 

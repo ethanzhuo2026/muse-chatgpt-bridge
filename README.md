@@ -1,78 +1,78 @@
-# 让 Muse 和 ChatGPT 一起帮你
+# Let Muse and ChatGPT work together
 
-[English](README.en.md) · [跟着 Muse 安装](README.zh-CN.md) · [给 Muse 的操作指南](INSTALL_FOR_MUSE.md)
+[简体中文](OVERVIEW.zh-CN.md) · [Step-by-step setup](README.en.md) · [Instructions for Muse](INSTALL_FOR_MUSE.md)
 
-你可以继续像平时一样跟 Muse 聊天。**在 Muse 里说过的偏好，ChatGPT 也能通过共享页查到。遇到难题，Muse 会主动判断要不要请 GPT 一起分析。**
+Keep chatting with Muse as usual. **Share the preferences you choose with ChatGPT, and let Muse ask GPT for a second opinion when a decision gets complicated.**
 
-## 把这段话发给 Muse
+## Send this to Muse
 
 ```text
-帮我安装这个项目的全部功能。
-请先预览要改的内容，再一步步带我装好。
-需要我登录、授权或建页面时，一次告诉我一件事。
+Help me install this project with all features.
+Check my workspace first and show me what would change.
+Guide me one step at a time when I need to sign in, approve something or create a page.
 https://github.com/ethanzhuo2026/muse-chatgpt-bridge
 ```
 
-不用先下载文件、选版本或学命令，**也不用把 ChatGPT 聊天记录导出给 Muse**。Muse 会检查自己的工作区能不能运行程序，并带你确认 ChatGPT 账号能否使用 Codex 和 Space。
+You can skip the manual download and terminal commands. **No ChatGPT history export is needed.** You need a Muse workspace that can run programs and a ChatGPT account with Codex access. Sharing preferences also requires ChatGPT Space. Muse checks what is available.
 
-首次安装会一起准备好**共享记忆、智能问答、定时任务分析和额度检查**。涉及账号和数据时，Muse 会先问你。
+A new setup includes **shared memory, GPT advice, scheduled analysis and quota checks**. You control account access and what gets shared.
 
-## 安装时，我要做什么？
+## What will I have to do?
 
-| 进行到哪一步 | Muse 来做 | 你来做 |
+| Step | Muse handles | You handle |
 |---|---|---|
-| 1 · 先看安装计划 | 检查环境、已有设置和要改的文件 | 核对后决定是否安装 |
-| 2 · 接通 ChatGPT | 检查并按需安装 Codex CLI，也就是 Muse 请 GPT 帮忙时用的官方工具 | 按提示在官方页面登录 ChatGPT，确认授权 |
-| 3 · 试一次 | 装好功能，检查新对话能否识别，再用虚构问题测试 | 按提示开新对话，决定是否用一点额度做测试 |
-| 4 · 建立共享记忆 | 给你页面模板，带你验证两边能否读到同一条测试记录 | 在 ChatGPT 创建私密 Space 和页面，决定哪些内容可以共享 |
-| 5 · 设置定时任务 | 逐项说明哪些任务值得请 GPT 分析，何时同步记忆 | 确认后才启用相应任务和同步时间 |
+| 1 · Preview | Checks your workspace for conflicts and explains the planned changes. | Review the plan before approving installation. |
+| 2 · Connect ChatGPT | Checks Codex CLI, the official tool Muse uses to consult GPT. Installs it with permission if needed. | Sign in and approve the device on the official site. |
+| 3 · Try a question | Installs the features and checks whether a fresh chat recognizes them. | Open a new chat when asked. Decide whether to use some quota for a fictional test. |
+| 4 · Share preferences | Supplies page templates one at a time and checks whether both assistants can read a test entry. | Create a private Space and its pages in ChatGPT. Choose what to share. |
+| 5 · Set a schedule | Suggests which existing tasks could use GPT and when memory should sync. | Approve individual task changes and the sync schedule separately. |
 
-**这是公开测试版。** 如果没有安全的登录入口，Muse 会把登录标为待完成。账号没有 Space 时，仍可单独使用已接通的 GPT 分析。不要在聊天中发送密码或验证码。[查看每一步的示例对话](README.zh-CN.md)
+This is a **public beta**. If there is no private way to show a sign-in code, login stays pending. Never send a password or code in chat. If Space is unavailable, you can still use GPT advice once connected. Ask Muse what works and what still needs verification.
 
-## 共享记忆 · 换个助手，不用再讲一遍
+## Shared memory · Tell them once
 
-比如你告诉 Muse，**“以后比较酒店，先给我一张表。”** Muse 当下就可以照做。你同意共享后，这条偏好会在下次同步时写进私密的 ChatGPT Space。下次在 ChatGPT 里说“请按共享页里的偏好比较这三家酒店”，它就能在有权限的情况下查到那条记录。
+Tell Muse, “When you compare hotels, start with a table.” Muse can use that preference right away. If you choose to share it, the next sync writes it to your private ChatGPT Space. Ask ChatGPT to read the shared preferences before comparing hotels.
 
 ```mermaid
 flowchart TD
-    A["你告诉 Muse 一个新偏好"] --> B["Muse 本地记忆和待同步改动"]
-    B -->|"同步时写入已同意的改动"| C[("你的私密 ChatGPT Space")]
-    C -->|"同步时更新本地副本"| B
-    D["你在 ChatGPT 里确认的决定"] -->|"请它记到共享页"| C
-    C -->|"按需查阅"| E["ChatGPT 根据共享记录回答"]
+    A["Tell Muse a preference"] --> B["Muse memory and pending changes"]
+    B -->|"Save approved changes at sync"| C[("Your private ChatGPT Space")]
+    C -->|"Refresh the local copy at sync"| B
+    D["Decide something in ChatGPT"] -->|"Ask it to update the page"| C
+    C -->|"Read when asked"| E["ChatGPT uses the preference"]
 ```
 
-反过来也一样。你在 ChatGPT 里决定“酒店只看可免费取消的”，请它写进共享页。同步完成后，Muse 就能按新条件筛选。
+It works in the other direction too. Ask ChatGPT to save “Only show refundable rooms” on the shared page. After the next sync, Muse can filter the results accordingly.
 
-- **日常聊天**用 Muse 自己的记忆、上次同步的副本和刚做的更正。平时查偏好，Muse 直接在本地找。
-- **想马上更新**就说“同步记忆”。通过双向测试并得到你同意后，可以每天自动同步四次，时间可改。两边改了同一条又无法判断时，保留两个版本，请你决定。
-- **你决定共享范围。** 只有选中的信息进入共享页。原生记忆和全部聊天历史不会自动合并。共享记忆仍在测试，写入和敏感信息记录默认关闭。
+- **Everyday chat** uses Muse memory, the last local copy and pending corrections. Looking up a preference does not need a Codex call on every message.
+- **Say “sync memory”** to request an update. Once the checks pass and you approve a schedule, Muse can sync four times a day by default. If two edits conflict and the right answer is unclear, Muse keeps both and asks you.
+- **You choose the scope.** Only shared entries travel through these pages. Your chat history and each assistant’s built-in memory stay separate. Shared memory is experimental. Writes and sensitive topics start disabled.
 
-## 智能调用 Codex · 什么时候值得多想一步？
+## How Muse decides when to ask GPT
 
-日常对话里，Muse 先判断问题难度。需要 GPT 帮忙时，它通过 Codex 传递必要的背景，核对建议后再回答你。
+Muse judges the task, sends only relevant context through Codex when needed, checks the advice and replies to you.
 
-| 你怎么问 | Muse 怎么做 |
+| Your question | What Muse does |
 |---|---|
-| “这两班车哪个先到？” | **L0 · 自己处理**，直接比较时间 |
-| “省 30 美元，但不能退票，还要换车，值得吗？” | **L1 · 综合比较**，请 GPT 权衡价格、时间和风险 |
-| “两份退改规定说法矛盾，帮我查清适用条件。” | **L2 · 深入分析**，核对证据，指出还有什么不确定 |
-| “这次用最高强度再查一遍。” | **L3 · 最高强度**，日常对话中只在你明确要求时使用 |
+| “Which train arrives earlier?” | **L0 · Handle directly.** Compare the times. |
+| “Is saving $30 worth a tight connection and a nonrefundable ticket?” | **L1 · Compare options.** Ask GPT to weigh cost, time and risk. |
+| “Two refund policies disagree. Which applies here?” | **L2 · Investigate.** Check the evidence and flag remaining uncertainty. |
+| “Use maximum effort for this review.” | **L3 · Maximum effort.** Available in chat only on an explicit request. |
 
-你也可以直接说“这次你自己处理”“直接问 GPT”或“让 GPT 独立复核”。
+You can also say “Handle it yourself,” “Ask GPT directly,” or “Have GPT check independently.”
 
-**定时任务也会挑时机。** 例如每天帮你看一次酒店价格，并不意味着每天都要问 GPT。
+**Scheduled tasks** have their own rules. Checking prices every day need not mean asking GPT every day.
 
-| 任务 | 什么时候问 GPT |
+| Task | When GPT gets involved |
 |---|---|
-| **B0 · 固定检查**，如低于指定价格就提醒 | Muse 按规则执行，全程自己处理 |
-| **B1 · 普通监控**，如搜索新优惠 | 只有新发现需要权衡时才问。普通任务默认用这一档 |
-| **B2 · 重点跟踪**，如重要规则更新 | 按事先约定的事件、分析强度和次数上限处理 |
+| **B0 · Fixed rule** such as an alert below a price | Never. Muse checks the condition directly. |
+| **B1 · Routine monitoring** such as a deal search | Only when a new finding needs judgment. This is the default. |
+| **B2 · Priority tracking** such as an important rule change | Only for agreed events, within a separate budget and effort policy. |
 
-**会花钱吗？** 安装预览不用 GPT 额度。正式调用前会检查额度，同一任务里已经分析过的事件会跳过。真实分析和记忆同步可能消耗额度。Muse 不会自行批准使用付费 Credits，但正在运行的请求仍可能在额度用尽后产生费用。[费用和隐私说明](docs/SECURITY.md)
+**Usage and cost.** A preview uses no Codex quota. The bridge checks quota before a call and skips duplicate events within a scheduled task. Advice and memory sync can use quota. Requesting more reasoning does not authorize paid Credits. A running call can cross a limit and incur charges. [Read the cost and privacy notes](docs/SECURITY.md).
 
 ---
 
-**muse-chatgpt-bridge · v0.1.0-beta.7**　独立开源项目，与 Muse 和 OpenAI 无隶属关系。已通过离线测试，新用户安装、账号兼容性和共享同步仍需实测。
+**muse-chatgpt-bridge · v0.1.0-beta.7** is independent of Muse and OpenAI. Offline tests have passed. First-time setup, account compatibility and shared memory still need independent field testing.
 
-[安装遇到问题](docs/TROUBLESHOOTING.md) · [只做预览](docs/PREVIEW.md) · [技术原理](docs/ARCHITECTURE.md) · [更新记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+[Troubleshooting](docs/TROUBLESHOOTING.md) · [Preview only](docs/PREVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

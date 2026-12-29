@@ -4,9 +4,9 @@
 
 **本轮只做安装预览。** 确认 Muse 能在写入前说明计划改动。无需登录 ChatGPT 或调用 Codex。通过 Muse 对话仍会使用 Muse 服务。
 
-For guided setup, use the message on the [project home page](../README.en.md). This page covers the optional preview-only test. The download is the original beta.7 snapshot. The prompt below explicitly requests every module.
+For guided setup, use the message on the [project home page](../README.md). This page covers the optional preview-only test. The download is the original beta.7 snapshot. The prompt below explicitly requests every module.
 
-想让 Muse 带你装好全部功能，请直接复制[首页](../README.md)那段话。本页只用于预览。下载包保留了发布时的文档，下面的指令已明确要求包含共享记忆。
+想让 Muse 带你装好全部功能，请直接复制[首页](../OVERVIEW.zh-CN.md)那段话。本页只用于预览。下载包保留了发布时的文档，下面的指令已明确要求包含共享记忆。
 
 ## 1 · Get the source / 获取源码
 

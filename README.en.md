@@ -1,10 +1,8 @@
-# Let Muse and ChatGPT work together
+# Set up Muse and ChatGPT together
 
-[中文介绍](README.md) · [Installation instructions for Muse](INSTALL_FOR_MUSE.md)
+[Overview](README.md) · [简体中文](README.zh-CN.md)
 
-Keep chatting with Muse as usual. **Share the preferences you choose with ChatGPT, and let Muse ask GPT for a second opinion when a decision gets complicated.**
-
-## Send this to Muse
+**Send the message below to Muse.** It will walk you through the steps that need your input. You can leave the terminal commands to Muse.
 
 ```text
 Help me install this project with all features.
@@ -13,66 +11,54 @@ Guide me one step at a time when I need to sign in, approve something or create 
 https://github.com/ethanzhuo2026/muse-chatgpt-bridge
 ```
 
-You can skip the manual download and terminal commands. **No ChatGPT history export is needed.** You need a Muse workspace that can run programs and a ChatGPT account with Codex access. Sharing preferences also requires ChatGPT Space. Muse checks what is available.
+## 1 · Review the plan
 
-A new setup includes **shared memory, GPT advice, scheduled analysis and quota checks**. You control account access and what gets shared.
+> Muse might ask, “May I check your workspace and show you what would change?”
 
-## What will I have to do?
+The preview reads local settings and the memory file to check for conflicts. It leaves the workspace unchanged. Review the features, any previous installation and the timezone used for daily limits before approving installation.
 
-| Step | Muse handles | You handle |
-|---|---|---|
-| 1 · Preview | Checks your workspace for conflicts and explains the planned changes. | Review the plan before approving installation. |
-| 2 · Connect ChatGPT | Checks Codex CLI, the official tool Muse uses to consult GPT. Installs it with permission if needed. | Sign in and approve the device on the official site. |
-| 3 · Try a question | Installs the features and checks whether a fresh chat recognizes them. | Open a new chat when asked. Decide whether to use some quota for a fictional test. |
-| 4 · Share preferences | Supplies page templates one at a time and checks whether both assistants can read a test entry. | Create a private Space and its pages in ChatGPT. Choose what to share. |
-| 5 · Set a schedule | Suggests which existing tasks could use GPT and when memory should sync. | Approve individual task changes and the sync schedule separately. |
+If Muse cannot reach GitHub, attach the original [beta ZIP](https://github.com/ethanzhuo2026/muse-chatgpt-bridge/archive/refs/tags/v0.1.0-beta.7.zip) and send the message below. If the host blocks execution, stop and leave your existing setup intact.
 
-This is a **public beta**. If there is no private way to show a sign-in code, login stays pending. Never send a password or code in chat. If Space is unavailable, you can still use GPT advice once connected. Ask Muse what works and what still needs verification.
-
-## Shared memory · Tell them once
-
-Tell Muse, “When you compare hotels, start with a table.” Muse can use that preference right away. If you choose to share it, the next sync writes it to your private ChatGPT Space. Ask ChatGPT to read the shared preferences before comparing hotels.
-
-```mermaid
-flowchart TD
-    A["Tell Muse a preference"] --> B["Muse memory and pending changes"]
-    B -->|"Save approved changes at sync"| C[("Your private ChatGPT Space")]
-    C -->|"Refresh the local copy at sync"| B
-    D["Decide something in ChatGPT"] -->|"Ask it to update the page"| C
-    C -->|"Read when asked"| E["ChatGPT uses the preference"]
+```text
+Use the attached instructions to preview all features, including shared memory.
+Show me the plan and wait for approval before installing.
+Then guide me through sign-in, testing and Space setup.
+Ask before accessing shared pages or changing scheduled tasks.
 ```
 
-It works in the other direction too. Ask ChatGPT to save “Only show refundable rooms” on the shared page. After the next sync, Muse can filter the results accordingly.
+## 2 · Connect your account
 
-- **Everyday chat** uses Muse memory, the last local copy and pending corrections. Looking up a preference does not need a Codex call on every message.
-- **Say “sync memory”** to request an update. Once the checks pass and you approve a schedule, Muse can sync four times a day by default. If two edits conflict and the right answer is unclear, Muse keeps both and asks you.
-- **You choose the scope.** Only shared entries travel through these pages. Your chat history and each assistant’s built-in memory stay separate. Shared memory is experimental. Writes and sensitive topics start disabled.
+> Muse might ask, “I need Codex CLI to connect to ChatGPT. May I install it in this workspace?”
 
-## How Muse decides when to ask GPT
+Muse can reuse a trusted compatible installation. If it needs to install Codex, it should explain the source and ask first. Sign in on the official site and confirm your account and device. Enter any temporary device code only on the official verification page. **Never send a code, password or sign-in screenshot in chat.**
 
-Muse judges the task, sends only relevant context through Codex when needed, checks the advice and replies to you.
+If Muse has no private way to show the code, leave sign-in pending. If you are already signed in, have Muse verify the connection and available quota with your permission.
 
-| Your question | What Muse does |
-|---|---|
-| “Which train arrives earlier?” | **L0 · Handle directly.** Compare the times. |
-| “Is saving $30 worth a tight connection and a nonrefundable ticket?” | **L1 · Compare options.** Ask GPT to weigh cost, time and risk. |
-| “Two refund policies disagree. Which applies here?” | **L2 · Investigate.** Check the evidence and flag remaining uncertainty. |
-| “Use maximum effort for this review.” | **L3 · Maximum effort.** Available in chat only on an explicit request. |
+## 3 · Check that it works
 
-You can also say “Handle it yourself,” “Ask GPT directly,” or “Have GPT check independently.”
+> Muse might ask, “Can you open a fresh chat to see whether the new features appear? May I try a fictional question with GPT? It will use some quota.”
 
-**Scheduled tasks** have their own rules. Checking prices every day need not mean asking GPT every day.
+You can decline the live test. In that case, the connection remains unverified. Approving a test does not authorize paid Credits.
 
-| Task | When GPT gets involved |
-|---|---|
-| **B0 · Fixed rule** such as an alert below a price | Never. Muse checks the condition directly. |
-| **B1 · Routine monitoring** such as a deal search | Only when a new finding needs judgment. This is the default. |
-| **B2 · Priority tracking** such as an important rule change | Only for agreed events, within a separate budget and effort policy. |
+## 4 · Try sharing one preference
 
-**Usage and cost.** A preview uses no Codex quota. The bridge checks quota before a call and skips duplicate events within a scheduled task. Advice and memory sync can use quota. Requesting more reasoning does not authorize paid Credits. A running call can cross a limit and incur charges. [Read the cost and privacy notes](docs/SECURITY.md).
+> Muse might ask, “Do you see Space in ChatGPT? If so, please create a private Space and tell me when it is ready.”
 
----
+1. Muse supplies templates for the index, memory rules, preferences, projects and a test page. Create one page at a time.
+2. Keep the pages private. Let Muse confirm their locations and check read access. Approve a test write separately. Never post private page links on GitHub.
+3. Ask ChatGPT to put a made-up phrase such as “blue kite” on the test page. Ask Muse to sync and read it back without revealing the answer. Then have Muse change the phrase and ask ChatGPT to read it in a fresh chat.
+4. After the read, write, repeat and conflict checks pass, verify one non-sensitive preference you want to share. Leave automatic writes off until the checks pass and you approve them.
 
-**muse-chatgpt-bridge · v0.1.0-beta.7** is independent of Muse and OpenAI. Offline tests have passed. First-time setup, account compatibility and shared memory still need independent field testing.
+If Space is unavailable or the two sides disagree, ask Muse where it stopped. Keep unsynced changes local.
 
-[Troubleshooting](docs/TROUBLESHOOTING.md) · [Preview only](docs/PREVIEW.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+## 5 · Decide what runs on a schedule
+
+> Muse might ask, “I can keep checking prices on the same schedule and only ask GPT about new offers that need judgment. Should I update this task?”
+
+Review each proposed change. Approve memory sync separately. You can schedule it four times a day or say “sync memory” whenever you need an update.
+
+## What is ready?
+
+Ask Muse, **“What works now, and what still needs verification?”** It should report installation, discovery in a fresh chat, account access and quota, a live GPT call, scheduled tasks and shared memory separately. For anything pending, ask for the next step.
+
+For help, choose **Issues → New issue → Installation or compatibility**. Share only the version, symptoms and redacted messages. Keep personal data, credentials and logs private.

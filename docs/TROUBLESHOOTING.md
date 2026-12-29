@@ -1,6 +1,6 @@
 # Troubleshooting · 常见问题
 
-[English overview](../README.en.md) · [中文首页](../README.md) · [Installation guide](../INSTALL_FOR_MUSE.md)
+[English overview](../README.md) · [中文首页](../OVERVIEW.zh-CN.md) · [Installation guide](../INSTALL_FOR_MUSE.md)
 
 ## Start with the command name · 先确认是哪条命令
 
