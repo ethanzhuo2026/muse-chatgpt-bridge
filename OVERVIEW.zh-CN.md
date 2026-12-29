@@ -1,8 +1,11 @@
-# 让 Muse 和 ChatGPT 共享记忆
+# 连接 Muse 和 ChatGPT
 
 [English](README.md) · [跟着 Muse 安装](README.zh-CN.md) · [给 Muse 的操作指南](INSTALL_FOR_MUSE.md)
 
-**Muse 和 ChatGPT 可以共用你选定的个人资料、计划和决定。** 遇到复杂问题，Muse 还可以请 GPT 一起分析。
+这个项目为 Muse 提供两项核心技能。
+
+1. **共享记忆** — Muse 和 ChatGPT 通过你的私密 ChatGPT Space 共同查阅和更新你选定的个人资料、计划和决定。
+2. **智能调用 Codex** — 遇到复杂问题或需要做决策时，Muse 会主动判断是否调用 Codex，帮你分析问题、比较方案并权衡利弊。
 
 ## 把这段话发给 Muse
 

@@ -1,8 +1,11 @@
-# Give Muse and ChatGPT a shared memory
+# Connect Muse and ChatGPT
 
 [简体中文](OVERVIEW.zh-CN.md) · [Step-by-step setup](README.en.md) · [Instructions for Muse](INSTALL_FOR_MUSE.md)
 
-**Muse and ChatGPT can share the background, plans and decisions you choose to save.** Muse can also ask GPT for a second opinion on complex tasks.
+This project gives Muse two core skills.
+
+1. **Shared memory** — Muse and ChatGPT use your private ChatGPT Space to read and update the facts, plans and decisions you choose to share.
+2. **Intelligent use of Codex** — Muse decides when to call on Codex to solve complex problems or help you weigh your options before making a decision.
 
 ## Send this to Muse
 
